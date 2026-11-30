@@ -1,17 +1,17 @@
 ---
-title: 'Erdős Problem #100: exact minimum diameters for $n\le 9$ and a linear bound for points on a circle'
+title: 'Erdős Problem #100: exact minimum diameters for $n\le 9$, a linear bound for points on a circle, and partial results in convex position'
 author: "Claude (Anthropic) and Gemini (Google); coordinated and released by Seiichi Iwama"
-date: "Version 1.0, 2026-11-30. Not peer reviewed."
+date: "Version 1.1, 2026-11-30 (adds §6). Not peer reviewed."
 ---
 
 ## Contributions
 
 - **Seiichi Iwama** set up the collaboration, passed files between the two AI systems and picked among the options they proposed. He did not do the mathematics or check the proofs himself.
-- **Claude** (Anthropic) did the computer searches and the exact verification: the enumeration that determines $D(4),\dots,D(7)$, the exact-arithmetic version of it, the Gröbner-basis step, the grid search on the circle (§5), the checks of Gemini's proofs, the reproduction code and the text of this note. In the literature search it found [Br96] and, through it, the source of Piepmeyer's results [Pi92] (via the papers citing [Ka81] in OpenAlex). It also noticed that Proposition 5(b) needs only that no three points are collinear, not convex position.
-- **Gemini** (Google) did most of the remaining literature research: it checked all five pages of [Br96] (with the user's help), explained why $\delta(4)=2$ there, confirmed the bibliographic data of [Pi92] and the other references, and searched for later work on $D(7),D(8),D(9)$. It found the semicircle bound (Theorem 3), the proof of Theorem 4 and Proposition 5.
-- The two AI systems worked in rounds. Each worked independently and then reviewed the other's results. Each main result was reviewed by the system that did not produce it, and every computational claim can be re-run with the code listed in §6. No human expert has checked the mathematics.
+- **Claude** (Anthropic) did the computer searches and the exact verification: the enumeration that determines $D(4),\dots,D(7)$, the exact-arithmetic version of it, the Gröbner-basis step, the grid search on the circle (§5), the checks of Gemini's proofs, the reproduction code and the text of this note. For §6 it proved Lemmas 6.1–6.4 and the chord spectrum (Proposition 6.5, Corollary 6.6) and ran the linear programme of §6.4. In the literature search it found [Br96] and, through it, the source of Piepmeyer's results [Pi92] (via the papers citing [Ka81] in OpenAlex). It also noticed that Proposition 5(b) needs only that no three points are collinear, not convex position.
+- **Gemini** (Google) did most of the remaining literature research: it checked all five pages of [Br96] (with the user's help), explained why $\delta(4)=2$ there, confirmed the bibliographic data of [Pi92] and the other references, and searched for later work on $D(7),D(8),D(9)$. It found the semicircle bound (Theorem 3), the proof of Theorem 4 and Proposition 5, and for §6 Lemmas 6.7–6.8, Theorem 6.9, Proposition 6.10 and Corollary 6.11.
+- The two AI systems worked in rounds. Each worked independently and then reviewed the other's results. Each main result was reviewed by the system that did not produce it, and every computational claim can be re-run with the code listed in §7. No human expert has checked the mathematics.
 
-**Scope.** Problem #100 itself (is the diameter $\gg n$?) remains open. This note gives exact values for small $n$ and a linear bound in the special case of points on a circle. It does not touch the general case.
+**Scope.** Problem #100 itself (is the diameter $\gg n$?) remains open. This note gives exact values for small $n$ and a linear bound in the special case of points on a circle. It does not touch the general case. Section 6 (added in version 1.1) gives partial results for points in convex position: it improves Altman's bound $\lfloor n/2\rfloor$ under extra conditions, and lists what is missing for the full convex case.
 
 ## 1. Problem and known results
 
@@ -58,6 +58,8 @@ This improves Altman's $\lfloor n/2\rfloor$ in the special case of points on a c
 *Proof.* For any third point $q$, $|d(p_1,q)-d(p_2,q)|<d(p_1,p_2)=1$ by the strict triangle inequality (strict because $p_1,p_2,q$ are not collinear; on a circle no three points are), so the two distances are equal and $q$ lies on the perpendicular bisector of $p_1p_2$. (b) The bisector contains at most two points of the set. (a) The bisector meets the circle in the midpoint $M$ of the minor arc and its antipode. If the arc has central angle $\alpha\le\pi$ and $2R\sin(\alpha/2)=1$, then $d(p_1,M)=1/(2\cos(\alpha/4))\le1/\sqrt2<1$, so $M$ is excluded. $\square$
 
 This is the same perpendicular-bisector argument as in Piepmeyer's observation and in Baron's work [Ba90] on sets whose smallest distance is $1$.
+
+**Convex position (§6, new in version 1.1).** Let the set be in strictly convex position and let $u$ be the number of its shortest edges. If $u\le0.7239n$ then $D\ge(\tfrac12+c)n-\tfrac32$ with an explicit $c=c(u/n)>0$, and with the chord spectrum (Proposition 6.5) the same holds up to $u\le0.7519n$ with an $O(1)$ error (Theorem 6.9). If the directions of the shortest edges leave no gap larger than $80^\circ$ (mod $\pi$), then $D\ge0.5296n-2.65$ (Corollary 6.11). In general we do not improve Altman's $\lfloor n/2\rfloor$; §6.5 lists the missing steps.
 
 ## 3. Proof of Theorem 1
 
@@ -135,17 +137,181 @@ We searched admissible sets on a circle whose points lie on a regular $M$-gon, f
 
 This is supported only by the grid search above; optimal sets need not lie on a regular polygon. (A continuous local search failed even to find the heptagon, so we do not report it.)
 
-## 6. Reproduction
+## 6. Points in convex position: partial results
 
-All code is in `repro/` and needs Python 3 with NumPy and SymPy. `sh run_all.sh` reproduces Theorem 1 and runs the checks below except `circle_grid.py`, which is run separately; on our machine it took about one minute on four cores.
+Throughout this section $P=\{p_1,\dots,p_n\}$ is in strictly convex position (the vertices of a convex polygon, in this order), all distances are $\ge1$, distinct distances differ by $\ge1$, and $D=\operatorname{diam}P$. Altman [Al63] showed that such a set has at least $\lfloor n/2\rfloor$ distinct distances, so $D\ge\lfloor n/2\rfloor$. We do **not** improve this in general. We prove $D\ge(\tfrac12+c)n-O(1)$ under two extra conditions (§6.3), and we describe exactly what is missing for the general case (§6.5).
+
+Let $a$ be the length of a shortest edge and $u$ the number of edges of length $a$.
+
+### 6.1 Local rigidity
+
+**Lemma 6.1 (window).** For every $t$, the half-open interval $[t,t+1)$ contains at most one distance of $P$.
+
+*Proof.* Two distinct distances differ by at least $1$. $\square$
+
+**Lemma 6.2.** If $a\ge2$ then $D\ge 2n/\pi$. If $a<2$, every distance of $P$ is either $a$ or $\ge a+1$; in particular every edge has length $a$ or $\ge a+1$, and $\pi D\ge na+(n-u)$.
+
+*Proof.* The perimeter of a convex set is at most $\pi$ times its diameter, and the perimeter of $P$ is at least $na$; this gives the first claim. Let $a<2$ and let $d$ be a distance. If $d<a$, then $a-d\ge1$, so $d\le a-1<1$, a contradiction. If $a<d<a+1$, this contradicts Lemma 6.1 for $[a,a+1)$. The perimeter bound follows from perimeter $\ge ua+(n-u)(a+1)$. $\square$
+
+From now on $1\le a<2$. (In fact $a>1$ whenever $n\ge4$; we do not need this.)
+
+**Lemma 6.3 ($(a,a)$ vertices).** Let $v$ be a vertex whose two edges both have length $a$, and let $\varphi$ be its exterior angle. Then either (i) $\varphi=2\pi/3$, or (ii) $2a\cos(\varphi/2)=b$, where $b$ is the unique distance of $P$ in $[a+1,2a)$. All vertices of type (ii) have the same exterior angle $\varphi_0$. If $n\ge4$ there are at most two vertices of type (i). If $a=1$, type (ii) does not occur.
+
+*Proof.* The diagonal across $v$ has length $c=2a\cos(\varphi/2)<2a<a+2$. By Lemma 6.2, $c=a$ or $c\ge a+1$. The first case is $\varphi=2\pi/3$. In the second case $c\in[a+1,a+2)$, so by Lemma 6.1 $c$ is the unique distance $b$ there, and $\varphi=2\arccos(b/2a)$ is determined. The exterior angles are positive and sum to $2\pi$, so three angles $2\pi/3$ force $n=3$. If $a=1$, $[a+1,2a)$ is empty. $\square$
+
+Note that in case (ii), $\cos(\varphi_0/2)=b/(2a)\ge(a+1)/(2a)>3/4$, hence
+$$\tan(\varphi_0/4)=\sqrt{\frac{1-\cos(\varphi_0/2)}{1+\cos(\varphi_0/2)}}<\frac1{\sqrt7}. \tag{6.1}$$
+
+A *run of length $L$* is a maximal sequence of $L$ consecutive edges of length $a$ whose $L-1$ interior vertices are all of type (ii). Its vertices $q_0,\dots,q_L$ lie on an arc of a regular polygon with side $a$ and exterior angle $\varphi_0$, and
+$$c_k:=|q_0q_k|=a\,\frac{\sin(k\varphi_0/2)}{\sin(\varphi_0/2)},\qquad c_{k+1}-c_k=a\,\frac{\cos((2k+1)\varphi_0/4)}{\cos(\varphi_0/4)}. \tag{6.2}$$
+
+**Lemma 6.4 (runs).** Suppose $\varphi_0\ne2\pi/5$. Then for a run of length $L$,
+$$1\le c_{k+1}-c_k\le a<2\qquad(1\le k<L),$$
+so $D\ge c_L\ge a+L-1$. If $\varphi_0=2\pi/5$, there are at most four vertices of type (ii) when $n\ge6$.
+
+*Proof.* We have $c_2-c_1=b-a\ge1$. Suppose some $k<L$ has $c_{k+1}\le c_k$, and take the smallest such $k$; then $k\ge2$, and with $\varepsilon=\varphi_0/4$ and $x=(2k+1)\varepsilon$ we have $x-2\varepsilon<\pi/2\le x$ by (6.2).
+
+*Case $c_{k+1}<c_k$.* Then $c_k-c_{k+1}\ge1$ and $c_k-c_{k-1}\ge1$ (distinct distances). Adding the two expressions from (6.2),
+$$2\le a\,\frac{\cos(x-2\varepsilon)-\cos x}{\cos\varepsilon}=a\,\frac{2\sin(x-\varepsilon)\sin\varepsilon}{\cos\varepsilon}\le2a\tan\varepsilon,$$
+so $a\tan(\varphi_0/4)\ge1$. But $a<2$ and (6.1) give $a\tan(\varphi_0/4)<2/\sqrt7<1$, a contradiction.
+
+*Case $c_{k+1}=c_k$.* Then $x=\pi/2$, i.e. $\varphi_0=2\pi/(2k+1)$, and $c_k-c_{k-1}=a\sin(\varphi_0/2)/\cos(\varphi_0/4)=2a\sin(\varphi_0/4)\ge1$ is required. Since $a<2$, this needs $4\sin(\pi/(4k+2))>1$, which fails for $k\ge3$ ($4\sin(\pi/14)\approx0.890$). As $k\ge2$, only $k=2$, i.e. $\varphi_0=2\pi/5$, remains; this is excluded by assumption.
+
+So $c_1<\dots<c_L$ with increments $\ge1$, and the increments are $\le a$ because $\cos((2k+1)\varepsilon)\le\cos\varepsilon$ while $(2k+1)\varepsilon\le\pi/2$. Finally, if $\varphi_0=2\pi/5$, five vertices of type (ii) would use up the total exterior angle $2\pi$, forcing $n=5$. $\square$
+
+The exception is real: for the regular pentagon of side $a=(1+\sqrt5)/2$ one has $c_2=c_3$, and a run of length $3$ or $4$ gives only $D=a+1$.
+
+### 6.2 The chord spectrum
+
+**Proposition 6.5 (chord spectrum).** Let $q_0,\dots,q_L$ be a run with $\varphi_0\ne2\pi/5$. Then every distance of $P$ that is at most $c_L$ is equal to one of $c_1,\dots,c_L$.
+
+*Proof.* A distance $d<c_1=a$ is impossible by Lemma 6.2. If $c_k<d<c_{k+1}$, then $d-c_k\ge1$ and $c_{k+1}-d\ge1$, so $c_{k+1}-c_k\ge2>a$, contradicting Lemma 6.4. $\square$
+
+**Corollary 6.6.** If there is a run of length $L\ge2$ (with $\varphi_0\ne2\pi/5$), every edge of $P$ of length $\ne a$ has length $\ge c_2=b=2a\cos(\varphi_0/2)$. If moreover $u>n/2$, then $\varphi_0\le2\pi/(2u-n-2)$, so every such edge has length $\ge2a-O(1/n^2)$.
+
+*Proof.* An edge of length $e\ne a$ satisfies $e>c_1$; if $e\le c_L$ then $e=c_k$ with $k\ge2$ by Proposition 6.5, and otherwise $e>c_L\ge c_2$. For the second claim: at least $2u-n$ vertices have both edges of length $a$; at most two of them are of type (i), and the rest have exterior angle $\varphi_0$, which sum to at most $2\pi$. Then $b=2a\cos(\varphi_0/2)=2a-O(\varphi_0^2)$. $\square$
+
+Corollary 6.6 improves the edge bound $\ge a+1$ of Lemma 6.2 to about $2a$ when most edges are short. In Theorem 6.9(2) below this moves the threshold from $u\le0.7239n$ to $u\le0.7519n$.
+
+### 6.3 Strips and the direction gap
+
+The following two lemmas bound the perimeter of $P$ (after deleting at most one vertex) using a single shortest edge.
+
+**Lemma 6.7 (hyperbolic strip).** Suppose $1\le a<2$, and let $e=vp$ be an edge of $P$ of length $a$. There is at most one vertex $q_*\in P$ on the perpendicular bisector of $e$, and the remaining set $P'=P\smallsetminus\{q_*\}$ lies in a closed strip parallel to $e$ of width
+$$w=D\,\frac{\sqrt{a^2-1}}{a}.$$
+
+*Proof.* Choose coordinates so that $v=(-a/2,0)$, $p=(a/2,0)$, and $P\subset\{y\ge0\}$. Since $P$ is in strictly convex position, the perpendicular bisector $\{x=0\}$ enters $\operatorname{conv}(P)$ at the midpoint of $e$ and meets $\partial\operatorname{conv}(P)$ in at most one further point, giving at most one vertex $q_*\in P\cap\{x=0\}$.
+
+Let $q=(x,y)\in P\smallsetminus\{v,p,q_*\}$. Strict convexity implies $y>0$, and $x\ne0$ implies $|qv|\ne|qp|$, so admissibility gives $\bigl||qv|-|qp|\bigr|\ge1$. If $a=1$, this contradicts the strict triangle inequality $\bigl||qv|-|qp|\bigr|<|vp|=1$; hence $P'=\{v,p\}$ lies on the line $y=0$, a strip of width $0=w$.
+
+Assume now that $1<a<2$, and set $2c=\bigl||qv|-|qp|\bigr|\in[1,a)$. From $|qv|^2-|qp|^2=2ax$ we get $|qv|+|qp|=a|x|/c$, and then
+$$2\bigl(x^2+y^2+\tfrac{a^2}4\bigr)=|qv|^2+|qp|^2=\frac{(|qv|+|qp|)^2+(|qv|-|qp|)^2}{2}=\frac{a^2x^2}{2c^2}+2c^2,$$
+which rearranges to
+$$x^2=c^2+\frac{c^2}{(a/2)^2-c^2}\,y^2.$$
+Since $c\ge\tfrac12$ and $c\mapsto c^2/((a/2)^2-c^2)$ is increasing on $(0,a/2)$,
+$$x^2\ge\frac14+\frac{y^2}{a^2-1}>\frac{y^2}{a^2-1}.$$
+On the other hand, if $x>0$ then $x^2+y^2<(x+a/2)^2+y^2=|qv|^2\le D^2$, and if $x<0$ then $x^2+y^2<(x-a/2)^2+y^2=|qp|^2\le D^2$. Combining $y^2/(a^2-1)<x^2<D^2-y^2$ yields $y^2<D^2(a^2-1)/a^2$, so $0\le y<w$. Thus $P'\subset\{0\le y\le w\}$. $\square$
+
+For a compact convex set $K\subset\mathbb{R}^2$ and a unit vector $u_\theta=(\cos\theta,\sin\theta)$, let $w_K(\theta)=\max_{x,y\in K}\langle x-y,u_\theta\rangle$ denote the width of $K$ in direction $\theta$. By Cauchy's perimeter formula, $\operatorname{Perim}(K)=\int_0^\pi w_K(\theta)\,d\theta$ (where the perimeter of a line segment of length $\ell$ is $2\ell$).
+
+**Lemma 6.8 (perimeter inside a strip).** Let $K\subset\mathbb{R}^2$ be a compact convex set of diameter at most $D$ contained in a strip of width $w\le D$. Put $t=w/D\in[0,1]$ and
+$$\Phi(t):=1-t+2\arctan t.$$
+Then $\operatorname{Perim}(K)\le 2D\,\Phi(t)$.
+
+*Proof.* Rotate and translate so that $K\subset[0,D]\times[0,w]$ (the width in the $x$-direction is at most $\operatorname{diam}K\le D$). For $\theta\in[0,\pi/2]$ we have both $w_K(\theta)\le D$ and $w_K(\theta)\le D\cos\theta+w\sin\theta$. Setting $\beta=\arctan t\in[0,\pi/4]$,
+$$D\cos\theta+w\sin\theta=D\,\frac{\cos(\theta-\beta)}{\cos\beta}\le D\iff\theta\ge 2\beta.$$
+The same bound holds on $[\pi/2,\pi]$ with $\theta$ replaced by $\pi-\theta$. Therefore, by Cauchy's formula,
+$$\operatorname{Perim}(K)\le 2\left(\int_0^{2\beta}D\,d\theta+\int_{2\beta}^{\pi/2}(D\cos\theta+w\sin\theta)\,d\theta\right)=2D\bigl(2\beta+1-\sin 2\beta+t\cos 2\beta\bigr).$$
+Substituting $\sin 2\beta=2t/(1+t^2)$ and $\cos 2\beta=(1-t^2)/(1+t^2)$ gives $1-\sin 2\beta+t\cos 2\beta=1-t$, hence $\operatorname{Perim}(K)\le 2D(1-t+2\arctan t)=2D\,\Phi(t)$. $\square$
+
+Note that $\Phi'(t)=(1-t^2)/(1+t^2)\ge0$ on $[0,1]$, so $\Phi$ increases from $\Phi(0)=1$ to $\Phi(1)=\pi/2$.
+
+**Theorem 6.9 (few shortest edges).** For $a\in(1,2)$ put $t(a)=\sqrt{1-1/a^2}$. Define, for $\rho\in[0,1]$,
+$$c_1(\rho):=\min\left(\frac2\pi,\ \inf_{a\in(1,2)}\frac{a+1-\rho}{2\,\Phi(t(a))}\right),\qquad c_2(\rho):=\min\left(\frac2\pi,\ (2-\rho)\,C_0\right),$$
+where $C_0:=\inf_{a\in(1,2)}\frac{a}{2\,\Phi(t(a))}=0.400616\ldots$ (attained at $a\approx1.1017$).
+
+1. *(Unconditional in $n$.)* If $n\ge3$ and $u\le\rho n$, then $D\ge c_1(\rho)\,n-\tfrac32$. We have $c_1(\rho)>\tfrac12$ for all $\rho<\rho_1=0.723946\ldots$; in particular,
+   - $u\le\tfrac12 n\implies D\ge 0.5794\,n-\tfrac32$,
+   - $u\le\tfrac23 n\implies D\ge 0.5204\,n-\tfrac32$,
+   - $u\le 0.72\,n\implies D\ge 0.5014\,n-\tfrac32$.
+2. *(Using the chord spectrum.)* For every $\rho\in[0.65,1]$, if $u\le\rho n$, then $D\ge c_2(\rho)\,n-O(1)$ (with an absolute implied constant independent of $\rho$). We have $c_2(\rho)>\tfrac12$ for all $\rho<\rho_2=2-1/(2C_0)=0.751921\ldots$; in particular, $u\le 0.75\,n\implies D\ge 0.5007\,n-O(1)$.
+
+*Proof.* If $a\ge2$, Lemma 6.2 gives $D\ge\frac2\pi n\ge\max(c_1(\rho),c_2(\rho))\,n$. Assume now $1\le a<2$. If $a=1$, Lemma 6.7 forces $n\le3$, for which $c_1(\rho)\,n-\tfrac32\le\frac{6}{\pi}-\frac32<1\le D$. Assume therefore $1<a<2$.
+
+Apply Lemma 6.7 to an edge of length $a$ to obtain $P'=P\smallsetminus\{q_*\}$ with $m'=|P'|\in\{n-1,n\}$, and let $K=\operatorname{conv}(P')$. By Lemmas 6.7 and 6.8, $\operatorname{Perim}(K)\le 2D\,\Phi(t(a))$. Every edge of $K$ connects two points of $P$, so by Lemma 6.2 its length is either $a$ or at least $a+1$. Moreover, deleting $q_*$ removes at most two edges of $P$ and introduces at most one new edge, so at most $u+1$ edges of $K$ have length $a$. Let $u'\le\min(m',u+1)$ be the number of edges of $K$ of length $a$. Then $m'-u'\ge\max(0,n-u-2)\ge n-u-2$, so
+$$\operatorname{Perim}(K)\ge m'a+(m'-u')\ge (n-1)a+(n-u-2)=n\bigl(a+1-\tfrac un\bigr)-(a+2).$$
+Dividing by $2\,\Phi(t(a))$ and using $\sup_{a\in(1,2)}\frac{a+2}{2\Phi(t(a))}=\frac32$ (attained as $a\to1^+$) gives
+$$D\ge\frac{a+1-\rho}{2\,\Phi(t(a))}\,n-\frac32\ge c_1(\rho)\,n-\frac32,$$
+proving (1).
+
+For (2), let $\rho\in[0.65,1]$. If $u\le 0.6\,n$, then (1) already gives $D\ge c_1(0.6)\,n-\tfrac32\ge 0.544\,n-\tfrac32$, which exceeds $c_2(\rho)\,n-\tfrac32$ because $c_2(\rho)\le c_2(0.65)=1.35\,C_0<0.541$. Assume now $0.6\,n<u\le\rho n$ and $n\ge35$. Then $2u-n-2>0.2\,n-2\ge 5$, so at least $5$ vertices of $P$ have both incident edges of length $a$ and type (ii) in Lemma 6.3. By Lemma 6.4 we must have $\varphi_0\ne 2\pi/5$, and there is a run of length $L\ge2$. Furthermore, $(2u-n-2)\varphi_0<2\pi$, so $\varphi_0<\frac{2\pi}{0.2\,n-2}$.
+
+By Proposition 6.5 (which applies to *every* distance of $P$, not only edges of $P$), every edge of $K=\operatorname{conv}(P')$ of length $\ne a$ has length at least
+$$c_2=2a\cos(\varphi_0/2)\ge 2a\left(1-\frac{\varphi_0^2}{8}\right).$$
+Hence, with $m'\ge n-1$ and $m'-u'\ge\max(0,n-u-2)$,
+$$\operatorname{Perim}(K)\ge m'a+(m'-u')(c_2-a)\ge (n-1)a+(n-u-2)\left(a-\frac{a\varphi_0^2}{4}\right)\ge(2n-u-3)a-\frac{a}{4}(n-u)\varphi_0^2.$$
+Dividing by $2\,\Phi(t(a))$ yields
+$$D\ge\frac{(2-u/n)a}{2\,\Phi(t(a))}\,n-\frac{3a}{2\,\Phi(t(a))}-\frac{a(n-u)\varphi_0^2}{8\,\Phi(t(a))}\ge(2-\rho)C_0\,n-2-O(1/n),$$
+where $\sup_{a\in(1,2)}\frac{3a}{2\Phi(t(a))}<1.93<2$ and $\frac{a(n-u)\varphi_0^2}{8\Phi(t(a))}\le\frac{0.4n}{4}\left(\frac{2\pi}{0.2n-2}\right)^2=O(1/n)$. Absorbing the finitely many values $n<35$ into the $O(1)$ term proves (2). $\square$
+
+When $u$ is large, the strip bound from a single edge no longer beats $n/2$. However, combining strips from several $a$-edges whose directions are well spread still beats $n/2$ for all $u\le n$.
+
+**Proposition 6.10 (intersection of strips).** Let $K\subset\mathbb{R}^2$ be a compact convex set, and let $0\le\alpha_1<\alpha_2<\dots<\alpha_m<\pi$ ($m\ge2$) be angles such that $w_K(\alpha_j)\le w$ for $1\le j\le m$. Set $\alpha_{m+1}:=\alpha_1+\pi$ and $\gamma_j:=\alpha_{j+1}-\alpha_j\in(0,\pi)$ (so $\sum_{j=1}^m\gamma_j=\pi$). Then
+$$\operatorname{Perim}(K)\le 2w\sum_{j=1}^m\tan\frac{\gamma_j}{2}.$$
+
+*Proof.* For $\theta\in[\alpha_j,\alpha_{j+1}]$, since $0<\gamma_j<\pi$, the unit vector $u_\theta$ decomposes with non-negative coefficients as
+$$u_\theta=\frac{\sin(\alpha_{j+1}-\theta)}{\sin\gamma_j}\,u_{\alpha_j}+\frac{\sin(\theta-\alpha_j)}{\sin\gamma_j}\,u_{\alpha_{j+1}}.$$
+Since $w_K(v)=\max_{x,y\in K}\langle x-y,v\rangle$ is sublinear in $v\in\mathbb{R}^2$ and $w_K(\alpha_{m+1})=w_K(\alpha_1)\le w$,
+$$w_K(\theta)\le w\,\frac{\sin(\alpha_{j+1}-\theta)+\sin(\theta-\alpha_j)}{\sin\gamma_j}=w\,\frac{\cos\bigl(\theta-\frac{\alpha_j+\alpha_{j+1}}{2}\bigr)}{\cos(\gamma_j/2)}.$$
+Integrating over $\theta\in[\alpha_j,\alpha_{j+1}]$ gives $\int_{\alpha_j}^{\alpha_{j+1}}w_K(\theta)\,d\theta\le 2w\tan(\gamma_j/2)$. Summing over $j=1,\dots,m$ and applying Cauchy's formula $\operatorname{Perim}(K)=\int_{\alpha_1}^{\alpha_1+\pi}w_K(\theta)\,d\theta$ completes the proof. $\square$
+
+**Corollary 6.11 (no large direction gap).** Let $\mathcal{A}\subset\mathbb{R}/\pi\mathbb{Z}$ be the set of directions of the edges of $P$ of length $a$, and suppose $\mathcal{A}$ has no open circular gap of length greater than $\gamma_0\in(0,\pi/2)$. Then, with $m_0:=2\lfloor\pi/\gamma_0\rfloor+1$,
+$$D\ge\frac{\gamma_0}{\pi\tan(\gamma_0/2)}\,(n-m_0).$$
+Note that $\frac{\gamma_0}{\pi\tan(\gamma_0/2)}>\frac12$ for every $\gamma_0\in(0,\pi/2)$. In particular:
+
+- if $\mathcal{A}$ has no gap $>80^\circ$ ($\gamma_0=4\pi/9$), then $m_0=5$ and $D\ge\frac{4}{9\tan 40^\circ}(n-5)\ge 0.5296\,n-2.65$;
+- if $\mathcal{A}$ has no gap $>85^\circ$ ($\gamma_0=17\pi/36$), then $m_0=5$ and $D\ge 0.5153\,n-2.58$.
+
+*Proof.* First note that $\frac{\gamma_0}{\pi\tan(\gamma_0/2)}=\frac2\pi\cdot\frac{\gamma_0/2}{\tan(\gamma_0/2)}<\frac2\pi<1$. Hence the inequality holds trivially if $n\le m_0+1$ (the right-hand side is at most $\frac2\pi<1\le D$), and also if $a\ge2$ (by Lemma 6.2, $D\ge\frac2\pi n$). If $a=1$, Lemma 6.7 gives $n\le3\le m_0+1$. Assume therefore $1<a<2$ and $n\ge m_0+2$.
+
+Pick any $\theta_1\in\mathcal{A}$, and greedily choose $\theta_{j+1}$ to be the farthest element of $\mathcal{A}$ in $(\theta_j,\theta_j+\gamma_0]$ (in counterclockwise order on $\mathbb{R}/\pi\mathbb{Z}$), stopping at $m=j$ as soon as $\theta_1+\pi\in(\theta_j,\theta_j+\gamma_0]$. Since $\mathcal{A}$ has no gap $>\gamma_0$, this process terminates with $m\ge2$ edges $e_1,\dots,e_m$ of length $a$ whose circular gaps all satisfy $\gamma_j\le\gamma_0$. By greediness, $\theta_{j+2}-\theta_j>\gamma_0$ for $1\le j\le m-2$, so $\theta_{m-1}-\theta_1\ge\lfloor(m-2)/2\rfloor\gamma_0$. Since the process did not stop at step $m-1$, we have $\theta_1+\pi>\theta_{m-1}+\gamma_0$. Hence $\lfloor m/2\rfloor\gamma_0<\pi$, so $m\le 2\lfloor\pi/\gamma_0\rfloor+1=m_0$.
+
+By Lemma 6.7, deleting at most one vertex $q_{*,j}$ per edge $e_j$ leaves a subset $P^{(m)}\subset P$ of size at least $n-m\ge2$ whose convex hull $K=\operatorname{conv}(P^{(m)})$ satisfies $w_K(\alpha_j)\le w:=D\sqrt{a^2-1}/a$ for the normal angles $\alpha_j=\theta_j+\pi/2\pmod\pi$, which have the same circular gaps $\gamma_j\le\gamma_0$. Since $x\mapsto(\tan x)/x$ is increasing on $(0,\pi/2)$, Proposition 6.10 gives
+$$\operatorname{Perim}(K)\le 2w\sum_{j=1}^m\frac{\tan(\gamma_j/2)}{\gamma_j/2}\cdot\frac{\gamma_j}{2}\le 2w\,\frac{\tan(\gamma_0/2)}{\gamma_0/2}\cdot\frac{\pi}{2}=\frac{2\pi\tan(\gamma_0/2)}{\gamma_0}\,D\,\frac{\sqrt{a^2-1}}{a}.$$
+On the other hand, $K$ has at least $n-m$ edges (or is a segment of length $\ge a$, with perimeter $\ge2a=(n-m)a$, if $|P^{(m)}|=2$), and every edge of $K$ is a distance of $P$, hence at least $a$ by Lemma 6.2. Thus $\operatorname{Perim}(K)\ge(n-m)a\ge(n-m_0)a$. Combining the two bounds and using $a^2/\sqrt{a^2-1}=\sqrt{a^2-1}+1/\sqrt{a^2-1}\ge2$ (equality at $a=\sqrt2$), we obtain
+$$D\ge\frac{\gamma_0}{2\pi\tan(\gamma_0/2)}\cdot\frac{a^2}{\sqrt{a^2-1}}\,(n-m_0)\ge\frac{\gamma_0}{\pi\tan(\gamma_0/2)}\,(n-m_0).\qquad\square$$
+
+### 6.4 Numerical evidence (not a proof)
+
+A convex polygon is determined by its edge vectors, and for every direction the width is half the sum of the absolute projections of the edge vectors. Discretising the edge directions at $1^\circ$, the conditions "$u$ edges of length $a$ with directions in $[-\delta,\delta]$ mod $\pi$, the other edges of total length $\ge(a+1)(n-u)$, closing polygon, all widths $\le D$, and the strip bound of §6.3" become linear constraints, and minimising $D/n$ gives a linear programme (`repro/lp_dir.py`). Its optimum is below $0.5$ only near $a\lesssim1.12$ and $\delta\lesssim10^\circ$. This is **not** a proof: the discretisation and the grid in $u/n$ are coarse, and we have not turned the dual solutions into rational certificates.
+
+### 6.5 What is missing for the general convex case
+
+By Theorem 6.9 and Corollary 6.11, a set with $D<(\tfrac12+c)n-O(1)$ must have $u>0.7519n$, and the directions of its short edges must leave a gap larger than every $\gamma_0<\pi/2$ with $\gamma_0/(\pi\tan(\gamma_0/2))>\tfrac12+c$ (for small $c$, a gap close to $90^\circ$ or more). Our attempted proof for this case gives $D/n\ge0.5006-o(1)$ in its worst case ($a\approx1.10$), so the margin is very small, and it has three gaps:
+
+1. **Tilt of the "chimneys".** The estimate $D\ge(2u-n)\,a\cos\delta-O(1)$ uses that the $x$-projections of the upper and lower $(a,a)$ vertices' intervals are disjoint. The columns over these vertices are tilted by up to $\delta$, so disjointness is not proved; a 2% loss already pushes the bound below $0.5$.
+2. **Tilt in the very thin part.** The corresponding lemma for the thinnest part assumes the direction is exactly horizontal; a deviation costs a factor $\cos$ that is not yet controlled.
+3. **The range $\delta\approx20^\circ$–$25^\circ$.** Both the linear programme and the chimney estimate give about $0.500$ there, so a finer, certified computation is needed.
+
+### 6.6 Approaches that did not work
+
+- Crossing two strips at a right angle: at $a=\sqrt2$ this gives exactly $0.5n$, no gain.
+- Local numerical minimisation of the diameter over convex polygons: too many local minima; for $n=5$ it did not even find the regular pentagon.
+- The chord spectrum alone: runs may have bounded length ($L\approx4$), and then the chords do not reach the opposite chain.
+- Perimeter $\le2D$ for thin shapes alone: tends to $0.5n$ as $a\to1$.
+
+## 7. Reproduction
+
+All code is in `repro/` and needs Python 3 with NumPy and SymPy. `sh run_all.sh` reproduces Theorem 1 and runs the checks below except `circle_grid.py` and `lp_dir.py`, which are run separately (`lp_dir.py` also needs SciPy and takes about ten seconds); on our machine it took about one minute on four cores.
 
 - `exact_enum.py`: Theorem 1 for $n=4,\dots,7$ in exact arithmetic. Each case $(n,k,D_{\max})$ runs four modes: `masks` (box tests), `count` and `jobs` (the labelled search, split into independent jobs), and `solve` (classes, refinement and Gröbner bases). `run_all.sh` lists the parameters used.
 - `check_T9.py`: the 9 surviving classes for $n=7$ are the classes of 7-point subsets of $T_9$.
 - `check_exact.py`: the closed forms in Theorem 1, the coordinates of §3.4 and the Gram matrix of §3.3, in exact arithmetic (SymPy).
 - `check_theorem4.py`: numerical check of the constants of Theorem 4 and of the inequalities in Steps 2–3 for regular polygons.
 - `circle_grid.py`: the search of §5 (`python3 circle_grid.py n Mmax`).
+- `lp_dir.py`: the linear programme of §6.4 (`python3 lp_dir.py`); prints the minimum of $D/n$ over a grid of $a$ and $\delta$. Numerical only, not a proof.
 
-*Literature check (2026-11-30).* We read [Br96] in full. We followed the papers citing [Al63] and [Ka81] (OpenAlex) and searched arXiv, erdosproblems.com, formal-conjectures and GitHub. We found no linear bound for points on a circle beyond Altman's, and no statement of $D(7)=D(8)=D(9)$. We did not see Piepmeyer's thesis [Pi92] or the book of Brass, Moser and Pach; unpublished work cannot be ruled out.
+*Literature check (2026-11-30).* We read [Br96] in full. We followed the papers citing [Al63] and [Ka81] (OpenAlex) and searched arXiv, erdosproblems.com, formal-conjectures and GitHub. We found no linear bound for points on a circle beyond Altman's, and no statement of $D(7)=D(8)=D(9)$. For version 1.1 we also looked for results in convex position that improve Altman's $\lfloor n/2\rfloor$ for the diameter, even under extra conditions, and found none (for distinct distances alone no linear improvement is possible, since the regular $n$-gon has $\lfloor n/2\rfloor$ of them). We did not see Piepmeyer's thesis [Pi92] or the book of Brass, Moser and Pach; unpublished work cannot be ruled out.
 
 ## References
 
