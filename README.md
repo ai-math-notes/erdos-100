@@ -23,4 +23,4 @@ A set of points in the plane is *admissible* if all distances are at least 1 and
 - Code (`repro/`): MIT, see `LICENSE-CODE`.
 
 ## How to cite
-See `CITATION.cff`. The DOI will be added after the Zenodo release.
+DOI: [10.5281/zenodo.24672726](https://doi.org/10.5281/zenodo.24672726) (all versions; v1.0 is [10.5281/zenodo.24672727](https://doi.org/10.5281/zenodo.24672727)). See also `CITATION.cff`.
