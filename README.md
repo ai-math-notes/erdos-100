@@ -25,7 +25,7 @@ A set of points in the plane is *admissible* if all distances are at least 1 and
 - Code (`repro/`): MIT, see `LICENSE-CODE`.
 
 ## How to cite
-DOI: [10.5281/zenodo.24672726](https://doi.org/10.5281/zenodo.24672726) (all versions; v1.0 is [10.5281/zenodo.24672727](https://doi.org/10.5281/zenodo.24672727), v1.1 is [10.5281/zenodo.24678666](https://doi.org/10.5281/zenodo.24678666), v1.2 is [10.5281/zenodo.24685287](https://doi.org/10.5281/zenodo.24685287)). See also `CITATION.cff`.
+DOI: [10.5281/zenodo.24672726](https://doi.org/10.5281/zenodo.24672726) (all versions; v1.0 is [10.5281/zenodo.24672727](https://doi.org/10.5281/zenodo.24672727), v1.1 is [10.5281/zenodo.24678666](https://doi.org/10.5281/zenodo.24678666), v1.2 is [10.5281/zenodo.24685287](https://doi.org/10.5281/zenodo.24685287)), v1.3 is [10.5281/zenodo.24687738](https://doi.org/10.5281/zenodo.24687738) See also `CITATION.cff`.
 
 ## Versions
 - v1.3 (2026-11-30): adds Section 7 (partial results for general admissible sets), by Claude Opus 5.5 and Gemini Neon.
