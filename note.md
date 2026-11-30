@@ -1,7 +1,7 @@
 ---
-title: 'Erdős Problem #100: exact minimum diameters for $n\le 9$, a linear bound for points on a circle, and a bound above $n/2$ for points in convex position'
+title: 'Erdős Problem #100: exact minimum diameters for $n\le 9$, a linear bound for points on a circle, a bound above $n/2$ in convex position, and partial results in general'
 author: "Claude (Anthropic) and Gemini (Google); coordinated and released by Seiichi Iwama"
-date: "Version 1.2, 2026-11-30 (adds Theorem 6.12, the general convex case). Not peer reviewed."
+date: "Version 1.3, 2026-11-30 (adds Section 7, partial results for general sets). Not peer reviewed."
 ---
 
 ## Contributions
@@ -9,9 +9,10 @@ date: "Version 1.2, 2026-11-30 (adds Theorem 6.12, the general convex case). Not
 - **Seiichi Iwama** set up the collaboration, passed files between the two AI systems and picked among the options they proposed. He did not do the mathematics or check the proofs himself.
 - **Claude** (Anthropic) did the computer searches and the exact verification: the enumeration that determines $D(4),\dots,D(7)$, the exact-arithmetic version of it, the Gröbner-basis step, the grid search on the circle (§5), the checks of Gemini's proofs, the reproduction code and the text of this note. For §6 it proved Lemmas 6.1–6.4 and the chord spectrum (Proposition 6.5, Corollary 6.6) and ran the linear programme of §6.4. For version 1.2 it proved Lemmas 6.16 and 6.17, the case where all points lie on one circle and the perimeter count over superruns, and wrote §6.5 as a whole, including Lemma 6.14 and the cleaning step (Lemma 6.13) in the form given there. In the literature search it found [Br96] and, through it, the source of Piepmeyer's results [Pi92] (via the papers citing [Ka81] in OpenAlex). It also noticed that Proposition 5(b) needs only that no three points are collinear, not convex position.
 - **Gemini** (Google) did most of the remaining literature research: it checked all five pages of [Br96] (with the user's help), explained why $\delta(4)=2$ there, confirmed the bibliographic data of [Pi92] and the other references, and searched for later work on $D(7),D(8),D(9)$. It found the semicircle bound (Theorem 3), the proof of Theorem 4 and Proposition 5, and for §6 Lemmas 6.7–6.8, Theorem 6.9, Proposition 6.10 and Corollary 6.11. For version 1.2 it found the strengthened gluing argument (one more step in the window) and its analytic proof for all jump patterns, which the end-edge argument (Lemma 6.19) relies on; it showed that no superrun makes a half-turn (used in Lemma 6.14), settled an exceptional case of the end-edge argument, split off the range $a\ge1.55$, fixed two details of the cleaning step, and audited §6.5 from beginning to end, which led to five corrections.
-- The two AI systems worked in rounds. Each worked independently and then reviewed the other's results. Each main result was reviewed by the system that did not produce it, and every computational claim can be re-run with the code listed in §7. No human expert has checked the mathematics.
+- **Version 1.3** was done by Claude Opus 5.5 (Anthropic) and Gemini Neon (Google). Gemini found Theorem 7.3 in the form $m(a)\le C(a^4D+a^5)$ with parts (a) and (b), Corollaries 7.4–7.5 in the corresponding form, and Theorems 7.6, 7.7 and 7.8 (with exponent $5/8$ in (2)). Claude checked them, proved Lemma 7.2(b) in the form given, found the scaled-grid benchmark and most of the obstacles listed in §7.6, sharpened Theorem 7.3(c) to $a^3$ (and hence Theorem 7.8(2) to $8/13$) and wrote §7. Gemini checked the sharpened forms and the text of §7.
+- The two AI systems worked in rounds. Each worked independently and then reviewed the other's results. Each main result was reviewed by the system that did not produce it, and every computational claim can be re-run with the code listed in §8. No human expert has checked the mathematics.
 
-**Scope.** Problem #100 itself (is the diameter $\gg n$?) remains open. This note gives exact values for small $n$ and a linear bound in the special case of points on a circle. It does not touch the general case. Section 6 (added in version 1.1, completed in version 1.2) treats points in convex position: Theorem 6.12 gives $D\ge0.500769\ldots n-O(1)$, a small linear improvement of Altman's bound $\lfloor n/2\rfloor$. The constant in $O(1)$ is not explicit.
+**Scope.** Problem #100 itself (is the diameter $\gg n$?) remains open. This note gives exact values for small $n$ and a linear bound in the special case of points on a circle. Section 6 (added in version 1.1, completed in version 1.2) treats points in convex position: Theorem 6.12 gives $D\ge0.500769\ldots n-O(1)$, a small linear improvement of Altman's bound $\lfloor n/2\rfloor$. The constant in $O(1)$ is not explicit. Section 7 (version 1.3) proves linear bounds for several classes of general admissible sets and narrows down where a set with $D=o(n)$ would have to be; the general problem is not settled.
 
 ## 1. Problem and known results
 
@@ -421,7 +422,123 @@ Taking the minimum of $\frac2\pi$, $0.50298$, $0.5466$, $0.6104$ and $\frac54C_0
 - The chord spectrum alone: runs may have bounded length ($L\approx4$), and then the chords do not reach the opposite chain.
 - Perimeter $\le2D$ for thin shapes alone: tends to $0.5n$ as $a\to1$.
 
-## 7. Reproduction
+## 7. General admissible sets: partial results
+
+*Added in version 1.3.* In this section $P$ is an admissible set of $n$ points with diameter $D$; convex position is **not** assumed. We do not reach the general problem: we prove linear lower bounds for several classes of sets and show where a set with $D=o(n)$ would have to live. For $a\ge1$ let $m(a)$ be the number of pairs of points of $P$ at distance exactly $a$.
+
+### 7.1 Two basic facts
+
+**Lemma 7.1 (hyperbola).** Let $p,q\in P$ with $|pq|=a>1$. Use coordinates $(u,v)$ with $p=(-\frac a2,0)$, $q=(\frac a2,0)$. If $w\in P$ does not lie on the perpendicular bisector $\{u=0\}$ of $pq$, then
+$$u^2\ \ge\ \frac14+\frac{v^2}{a^2-1},\qquad\text{in particular}\qquad |v|<\sqrt{a^2-1}\,|u|.$$
+
+*Proof.* If $w\in\{p,q\}$, then $u=\pm\frac a2$, $v=0$ and the claim is clear. Otherwise $|wp|$ and $|wq|$ are two different distances of $P$, so $\bigl||wp|-|wq|\bigr|\ge1$. The points with $\bigl||wp|-|wq|\bigr|\ge1$ are those on or outside the hyperbola with foci $p,q$ and semi-major axis $\frac12$, that is, $4u^2-\frac{4v^2}{a^2-1}\ge1$. The second inequality follows since $u^2>u^2-\frac14\ge\frac{v^2}{a^2-1}$. $\square$
+
+**Lemma 7.2 (neighbours at one distance).** Let $a>1$ and $p\in P$. (a) $p$ has at most $2\pi a$ neighbours at distance $a$. (b) If $1<a<2$, it has at most $3$.
+
+*Proof.* The neighbours lie on the circle of radius $a$ about $p$ and are at least $1$ apart, so consecutive ones are separated by an angle at least $2\arcsin\frac1{2a}\ge\frac1a$; this gives (a). For (b), the distance between two neighbours at angular separation $\varphi\in(0^\circ,180^\circ]$ is the chord $c=2a\sin\frac\varphi2\in[1,2a]$. It is a distance of $P$, so $c=a$ or $|c-a|\ge1$; since $c\ge1>a-1$, either $c=a$ (that is, $\varphi=60^\circ$) or $c\ge a+1$, which forces $\varphi>2\arcsin\frac34>97^\circ$. All chords different from $a$ lie in $[a+1,2a]$, an interval of length $a-1<1$, so they are all equal: every separation is $60^\circ$ or one fixed value $\varphi_1>97^\circ$. Suppose there are four neighbours with cyclic gaps $g_1,\dots,g_4$ (summing to $360^\circ$). No gap exceeds $180^\circ$ (the other three are at least $60^\circ$ each), so each gap is $60^\circ$ or $\varphi_1$. A separation two steps apart is $\min(g_i+g_{i+1},g_{i+2}+g_{i+3})\ge120^\circ$, so it equals $\varphi_1$. Let $j$ be the number of gaps equal to $60^\circ$. $j=4$ gives a total of $240^\circ$. $j=3$ gives gaps $60,60,60,180$, so $\varphi_1=180^\circ$, but the two-step separation $120^\circ$ must also equal $\varphi_1$. $j=2$ gives $\varphi_1=120^\circ$, and in either arrangement some two-step separation is $180^\circ$. $j=1$ gives $\varphi_1=100^\circ$ and a two-step separation $160^\circ$. $j=0$ gives $\varphi_1=90^\circ<97^\circ$. Each case is impossible. $\square$
+
+### 7.2 Many pairs at bounded distance
+
+**Theorem 7.3.**
+
+(a) If $m(1)\ge1$, then $D\ge\frac n2-1$.
+
+(b) If $1<a<2$, then $D\ge0.00186\,m(a)-2$.
+
+(c) For every $a>1$, $m(a)\le343\,a^3(D+a)$.
+
+*Proof.* (a) Let $|pq|=1$ and let $w\in P$ be different from $p$ and $q$. If $|wp|\ne|wq|$, then $\bigl||wp|-|wq|\bigr|\ge1=|pq|$, so equality holds in the triangle inequality and $w$ lies on the line $pq$. Otherwise $w$ lies on the bisector of $pq$. So $P$ lies on two perpendicular lines. An admissible set on a line has at most $D+1$ points, and the intersection point (the midpoint of $pq$, at distance $\frac12$ from $p$) is not in $P$. Hence $n\le2D+2$.
+
+(b), (c). Put $\frac{\theta_0}2=\min\bigl(15^\circ,\arctan\frac1{2\sqrt{a^2-1}}\bigr)$, so that $\theta_0\le30^\circ$ and $\tan\frac{\theta_0}2\le\frac1{2\sqrt{a^2-1}}$. Split the directions (mod $\pi$) into $K=\lceil\pi/\theta_0\rceil$ sectors of width at most $\theta_0$ and fix one; rotate so that it is $[-\frac{\theta_0}2,\frac{\theta_0}2]$. Consider the pairs of length $a$ whose direction lies in this sector, write $m_i=(x_i,y_i)$ for the midpoint of the pair $e_i$ and $\varphi_i$ for its direction, and cut the plane into vertical strips of width $W$; the midpoints meet at most $D/W+1$ of them.
+
+*Step 1: in one strip the midpoints lie in a short interval.* Let $e_i,e_j$ be two of these pairs with midpoints in the same strip, and put $\Delta=m_j-m_i$, so $|\Delta x|\le W$. In the coordinates of Lemma 7.1 for $e_i$, the endpoints of $e_j$ have $u$-coordinates differing by $a\cos(\varphi_j-\varphi_i)>0$, so one of them, $w$, is off the bisector of $e_i$. If $w$ is an endpoint of $e_i$, then $|m_j-m_i|\le a$. Otherwise, writing $w=m_j\pm\frac a2(\cos\varphi_j,\sin\varphi_j)$ and using $|\varphi_i|\le\frac{\theta_0}2$,
+$$|u(w)|\le W+|\Delta y|\sin\tfrac{\theta_0}2+\tfrac a2,\qquad |v(w)|\ge|\Delta y|\cos\tfrac{\theta_0}2-W-\tfrac a2 .$$
+Lemma 7.1 gives $|v(w)|<\sqrt{a^2-1}\,|u(w)|$, hence
+$$|\Delta y|\Bigl(\cos\tfrac{\theta_0}2-\sqrt{a^2-1}\sin\tfrac{\theta_0}2\Bigr)<\bigl(1+\sqrt{a^2-1}\bigr)\bigl(W+\tfrac a2\bigr).$$
+By the choice of $\theta_0$ the bracket is at least $\frac12\cos\frac{\theta_0}2\ge\frac12\cos15^\circ$. So all midpoints in the strip have $y$-coordinates in one interval of length $H:=\max\bigl(a,\ 2(1+\sqrt{a^2-1})(W+\frac a2)/\cos15^\circ\bigr)$ (for (b) we use the sharper bracket below), and all endpoints lie in a rectangle of width $W+a$ and height $H+a$.
+
+*Step 2: counting.* The open discs of radius $\frac12$ about the points of $P$ are disjoint, so the rectangle contains at most $N\le\frac4\pi(W+a+1)(H+a+1)$ points. Each point lies in at most $d$ of the pairs in the sector, so the strip contains at most $\frac d2N$ of them.
+
+For (b) take $\theta_0=30^\circ$ (allowed, since $\sqrt{a^2-1}<\sqrt3$), $K=6$, $W=2$ and $d=3$ (Lemma 7.2(b)). The bracket is at least $\cos15^\circ-\sqrt3\sin15^\circ=0.5176\ldots$ and the right side is less than $(1+\sqrt3)\cdot3$, so $H<15.84$ and $N\le\frac4\pi\cdot5\cdot18.84<120$, i.e. $N\le119$. Summing over $D/2+1$ strips and $6$ sectors, $m(a)\le6\cdot\frac32\cdot119\,(\frac D2+1)$, which gives $D\ge\frac{m(a)}{535.5}-2>0.00186\,m(a)-2$.
+
+For (c) take $W=a$. Within one sector each point has degree $d\le4$: its partners lie on two opposite arcs of angular width $\theta_0$ of the circle of radius $a$, and one arc cannot hold three points at mutual distance $\ge1$, because that needs an angular width of at least $4\arcsin\frac1{2a}>\theta_0$ (for $a<1.12$ this holds since $\theta_0=30^\circ$; for $a\ge1.12$ it follows from $\tan(2\arcsin\frac1{2a})>\frac2{\sqrt{4a^2-1}}\ge\frac1{2\sqrt{a^2-1}}\ge\tan\frac{\theta_0}2$). With $a\ge1$ one checks $H\le4.40\,a^2$, so $N\le\frac4\pi\cdot3a\cdot6.40a^2<24.5\,a^3$ and each strip contains at most $49\,a^3$ pairs of the sector. Finally $\frac{\theta_0}2\ge\min(\frac\pi{12},\frac\pi{8a})$ (using $\arctan x\ge\frac\pi4x$ for $x\le1$), so $K\le6a+1\le7a$, and $m(a)\le7a\cdot49a^3(\frac Da+1)=343\,a^3(D+a)$. $\square$
+
+**Corollary 7.4.** Let $A\ge1$ and $\varepsilon>0$. If at least $\varepsilon n$ pairs of $P$ are at distance at most $A$, then $D\ge\frac{\varepsilon n}{343A^4}-A$.
+
+*Proof.* The distances in $[1,A]$ differ by at least $1$, so there are at most $\lfloor A\rfloor$ of them, and some $a\le A$ has $m(a)\ge\varepsilon n/A$. If $a=1$, Theorem 7.3(a) gives $D\ge\frac n2-1$, which is more: on the two lines of its proof each point has at most four neighbours at distance $1$, so $\varepsilon n/A\le m(1)\le2n$, and then $\frac{\varepsilon n}{343A^4}-A\le\frac{2n}{343}-1<\frac n2-1$. Otherwise Theorem 7.3(c) gives $\varepsilon n/A\le343A^3(D+A)$. $\square$
+
+**Corollary 7.5 (where a counterexample would live).** If no two points of $P$ are at distance $1$, then for every $R\ge1$ at most $686\,R^4(D+R)$ points of $P$ have a neighbour at distance at most $R$. So if $D=o(n)$, all but $o(n)$ points have nearest-neighbour distance tending to infinity, at any rate $R=o\bigl((n/D)^{1/4}\bigr)$.
+
+*Proof.* Sum Theorem 7.3(c) over the at most $R$ distances in $[1,R]$ and count two endpoints per pair. $\square$
+
+This narrowing is weak: by Guth–Katz $n/D=O(\log n)$, so it only says that the nearest-neighbour distances exceed a small power of $\log n$, while in a set of diameter $D$ they could be as large as about $D/\sqrt n$.
+
+### 7.3 Product sets
+
+**Theorem 7.6.** Let $X,Y\subset\mathbb R$ be finite, $|X|=k$, $|Y|=\ell$, and let $P\subseteq X\times Y$ be admissible with $|P|=n$.
+
+(a) If $n>2k$ and $n>2\ell$, then $D>\bigl(\frac n{2k}-1\bigr)\bigl(\frac n{2\ell}-1\bigr)$. In particular, if the density $\delta=n/(k\ell)$ is bounded below, $D\gg_\delta n$.
+
+(b) If $P=X\times Y$ with $k,\ell\ge2$, then $D>2\sqrt2\,(k-1)(\ell-1)$.
+
+No spacing condition on $X$ or $Y$ is assumed.
+
+*Proof.* (a) Repeatedly delete every row with fewer than $\frac n{2\ell}$ points (but at least one) and every column with fewer than $\frac n{2k}$ points. Fewer than $\ell\cdot\frac n{2\ell}+k\cdot\frac n{2k}=n$ points are deleted, so a non-empty $P^*\subseteq P$ remains in which every non-empty row has at least $\frac n{2\ell}>1$ points and every non-empty column at least $\frac n{2k}>1$ points (so at least $2$ each). Let $m_X>0$ be the smallest width of a non-empty row of $P^*$ and $m_Y>0$ the smallest height of a non-empty column. Take a row $y^*$ of width $m_X$. Two consecutive points $(x_1,y^*),(x_2,y^*)$ of it satisfy $a:=|x_2-x_1|\le m_X/(\frac n{2\ell}-1)$. The column of $x_1$ has height at least $m_Y$, so it contains a point $(x_1,y')$ with $H:=|y'-y^*|\ge\frac{m_Y}2>0$. In the right triangle $p=(x_1,y^*)$, $q=(x_2,y^*)$, $r=(x_1,y')$ we have $|qr|=\sqrt{H^2+a^2}>H=|pr|$, so $\sqrt{H^2+a^2}\ge H+1$, i.e. $2H\le a^2-1$. Hence $m_Y\le2H<a^2\le m_X^2/(\frac n{2\ell}-1)^2$. By symmetry $m_X<m_Y^2/(\frac n{2k}-1)^2$. Multiplying, $(\frac n{2k}-1)(\frac n{2\ell}-1)<\sqrt{m_Xm_Y}\le D$.
+
+(b) Let $W_X,W_Y$ be the widths of $X$ and $Y$. Use the bottom row and the top point of a column: as above $2W_Y<W_X^2/(k-1)^2$ and $2W_X<W_Y^2/(\ell-1)^2$, so $W_XW_Y>4(k-1)^2(\ell-1)^2$ and $D=\sqrt{W_X^2+W_Y^2}\ge\sqrt{2W_XW_Y}>2\sqrt2(k-1)(\ell-1)$. $\square$
+
+For the scaled $k\times k$ grid, which is admissible with $D\approx4n$, part (b) gives about $2.83n$. Part (a) beats Guth–Katz only when $\delta\gg1/\log n$.
+
+### 7.4 Sparse sets with few directions
+
+Here $s>1$ is the smallest distance of $P$; $s$ may be arbitrarily large.
+
+**Theorem 7.7.** (a) If $m_\parallel$ pairs of $P$ have length $s$ and the same direction, then $m_\parallel<\frac{12}\pi(3D+1)$, i.e. $D>0.0872\,m_\parallel-0.34$.
+
+(b) Let $a\in[s,c_0s]$ with $c_0\ge1$, and let $\theta_0$ be as in the proof of Theorem 7.3. The number of pairs of length $a$ whose direction lies in a fixed sector of width $\theta_0$ is at most $49\,c_0^2(D+a)$.
+
+Neither bound depends on $s$. So if a sparse admissible set has $\varepsilon n$ pairs with lengths in $[s,c_0s]$ whose directions lie in $O(1)$ sectors, then $D\gg_{c_0}\varepsilon n$; this covers, for example, scaled copies of triangular, hexagonal and oblique lattices, and subsets of them that keep $\varepsilon n$ shortest edges.
+
+*Proof.* (a) Rotate the pairs to be horizontal and cut into vertical strips of width $s$ (at most $D/s+1$ of them). In one strip let $e_i$ be the pair whose midpoint is lowest and $e_j$ any other, with $d=|x_j-x_i|\le s$. If $d\ne\frac s2$, the endpoint $w$ of $e_j$ nearer to $x_i$ has $0<|u(w)|=|d-\frac s2|\le\frac s2$; if $d=\frac s2$, the farther endpoint has $|u(w)|=s$. Either way $w$ is off the bisector of $e_i$ and, by Lemma 7.1 (or trivially if $w$ is an endpoint of $e_i$), $0\le y_j-y_i<s\sqrt{s^2-1}<s^2$. So the endpoints in the strip lie in a $2s\times s^2$ rectangle. The discs of radius $\frac s2$ about them are disjoint and lie in a $3s\times(s^2+s)$ rectangle, so there are at most $\frac{12}\pi(s+1)$ endpoints. Each has at most two partners (left and right), so the strip holds at most $\frac{12}\pi(s+1)$ pairs. Summing, $m_\parallel\le\frac{12}\pi(s+1)(\frac Ds+1)=\frac{12}\pi(D+\frac Ds+s+1)<\frac{12}\pi(3D+1)$, using $1<s\le D$.
+
+(b) Repeat the proof of Theorem 7.3(c) with $W=a$, the degree bound $d\le4$ and discs of radius $\frac s2$: the rectangle is at most $(2a+s)\times(H+a+s)\le3a\times6.40a^2$, so it contains at most $\frac4{\pi s^2}\cdot19.2a^3<24.5\,a^3/s^2\le24.5\,c_0^2a$ points and at most $49\,c_0^2a$ pairs of the sector; there are at most $D/a+1$ strips. $\square$
+
+### 7.5 Points on a few parallel lines
+
+**Theorem 7.8.** If $P$ lies on $k$ parallel lines, then
+
+(1) $D\ge c\,n/k^{2/3}-O(k^{1/3})$, and
+
+(2) $D\ge c'\,n/k^{8/13}-O(k^{5/13})$,
+with absolute constants $c,c'>0$. No alignment of the points on different lines is assumed.
+
+Since $D\gg n/\log n$ always holds [GK15], (2) adds something only for $k\lesssim(\log n)^{13/8}$.
+
+*Proof.* Make the lines horizontal and fix $h\ge1$. On each line, order the points by $x$; call an interior point $p_t$ *red* if both gaps next to it, $a_{t-1}$ and $a_t$, are at most $\sqrt h$, and *blue* otherwise. A line has at most $D/\sqrt h$ gaps longer than $\sqrt h$, so there are at most $k(2D/\sqrt h+2)$ blue points.
+
+*Claim: if $p_t=(x_t,y_i)$ is red and $r=(x_r,y_j)\in P$ has $|x_r-x_t|\le1$, then $|y_j-y_i|<h$.* If $r$ is on the same line this is clear. Otherwise, since the gaps are at least $1$, $x_r\in[x_{t-1},x_{t+1}]$; say $x_r\in[x_t,x_{t+1}]$, and let $m_t$ be the midpoint of $p_tp_{t+1}$. If $x_r\ne m_t$, then $r$ is off the bisector of $p_tp_{t+1}$; if $a_t=1$, Theorem 7.3(a)'s argument puts $r$ on the line, a contradiction; if $a_t>1$, Lemma 7.1 gives $|y_j-y_i|<a_t|x_r-m_t|\le a_t^2/2\le h/2$. If $x_r=m_t$, then $r$ is off the bisector of $p_{t-1}p_t$ and $|x_r-m_{t-1}|=\frac{a_{t-1}+a_t}2\le\sqrt h$, so in the same way $|y_j-y_i|<a_{t-1}\sqrt h\le h$.
+
+So in each vertical strip of width $1$ (at most $D+1$ strips, taken half-open) the red points have $y$-coordinates in an interval of length less than $h$.
+
+(1) Disc packing gives at most $\frac8\pi(h+1)$ red points per strip, so $n\le2kD/\sqrt h+2k+\frac8\pi(h+1)(D+1)$. Take $h=k^{2/3}$.
+
+(2) Let $A=h^{1/5}$. In a strip with $m_r$ red points, ordered by $y$, fewer than $h/A$ consecutive vertical gaps exceed $A$, so at least $m_r-1-h/A$ consecutive pairs are at distance at most $\sqrt{A^2+1}<A+1$. These pairs are distinct over all strips. If some pair is at distance $1$, Theorem 7.3(a) already gives $D\ge\frac n2-1$. Otherwise Theorem 7.3(c), summed over the at most $A+1$ distances in $(1,A+1)$, bounds their number by $343(A+1)^4(D+A+1)$. Hence the number of red points is $O\bigl(h^{4/5}(D+1)+h\bigr)$, and $n\le2kD/\sqrt h+2k+O(h^{4/5}(D+1)+h)$. Take $h=k^{10/13}$. $\square$
+
+The obstruction to a bound independent of $k$: in a strip of width $1$ and height $h$, red points stacked vertically with horizontal gaps $a\approx\sqrt h$ sit exactly at the right-triangle threshold $2h\le a^2-1$, so the three-point condition along one line cannot by itself bring the count below a power of $h$.
+
+### 7.6 What remains, and approaches that did not work
+
+What is left of the general problem is the case where almost all points have large nearest-neighbour distance and the nearest-neighbour directions are spread out, with no product or few-lines structure. A useful benchmark is the scaled $\sqrt n\times\sqrt n$ grid: it is admissible with $D\approx4n$, yet it has about $n^2\log n$ isosceles triangles and one distance occurs $n^{1+c/\log\log n}$ times. Any tool that does not use the scale ratio $D/n$ explicitly cannot tell $D\approx4n$ from $D=o(n)$.
+
+- Bounding the number $T$ of isosceles triangles by $O(n^2)$: false for the scaled grid ($T\asymp n^2\log n$).
+- Incidence bounds from the empty-corridor property of bisectors alone: the property survives scaling, so it cannot bound $D$.
+- A Frostman-type condition of exponent $2$: the class is essentially empty (it contradicts Guth–Katz).
+- Rich circles plus Theorem 4: only $D\gtrsim\sqrt n$.
+- The strip intersection of Lemmas 6.7–6.8 without convexity: the intersection area is $\Theta(D^2)$.
+- Lowering the power of $a$ in Theorem 7.3(c): any $a$-dependent form gives at most $D\gtrsim n^{2/(\beta+2)}$, and an $a$-independent form is false for the scaled grid.
+- Reflection-symmetric pairs from Roche-Newton's structure theorem [RN16]: for $D=n/\log n$ there are only $(\log n)^3$ pairs, too few for a contradiction.
+
+## 8. Reproduction
 
 All code is in `repro/` and needs Python 3 with NumPy and SymPy. `sh run_all.sh` reproduces Theorem 1 and runs the checks below except `circle_grid.py` and `lp_dir.py`, which are run separately (`lp_dir.py` also needs SciPy and takes about ten seconds); on our machine it took about one minute on four cores.
 
@@ -432,7 +549,7 @@ All code is in `repro/` and needs Python 3 with NumPy and SymPy. `sh run_all.sh`
 - `circle_grid.py`: the search of §5 (`python3 circle_grid.py n Mmax`).
 - `lp_dir.py`: the linear programme of §6.4 (`python3 lp_dir.py`); prints the minimum of $D/n$ over a grid of $a$ and $\delta$. Numerical only, not a proof.
 
-*Literature check (2026-11-30).* We read [Br96] in full. We followed the papers citing [Al63] and [Ka81] (OpenAlex) and searched arXiv, erdosproblems.com, formal-conjectures and GitHub. We found no linear bound for points on a circle beyond Altman's, and no statement of $D(7)=D(8)=D(9)$. For version 1.1 we also looked for results in convex position that improve Altman's $\lfloor n/2\rfloor$ for the diameter, even under extra conditions, and found none (for distinct distances alone no linear improvement is possible, since the regular $n$-gon has $\lfloor n/2\rfloor$ of them). We did not see Piepmeyer's thesis [Pi92] or the book of Brass, Moser and Pach; unpublished work cannot be ruled out. For version 1.2 we searched again for linear improvements of Altman's bound for the diameter in convex position (erdosproblems.com, erdosproblemaday.com, conjectures.io, formal-conjectures, arXiv, including the recent [Ho26], which treats a different, higher-dimensional version of the question) and found none. We therefore believe that Theorem 6.12 is new, but we are not certain of it.
+*Literature check (2026-11-30).* We read [Br96] in full. We followed the papers citing [Al63] and [Ka81] (OpenAlex) and searched arXiv, erdosproblems.com, formal-conjectures and GitHub. We found no linear bound for points on a circle beyond Altman's, and no statement of $D(7)=D(8)=D(9)$. For version 1.1 we also looked for results in convex position that improve Altman's $\lfloor n/2\rfloor$ for the diameter, even under extra conditions, and found none (for distinct distances alone no linear improvement is possible, since the regular $n$-gon has $\lfloor n/2\rfloor$ of them). We did not see Piepmeyer's thesis [Pi92] or the book of Brass, Moser and Pach; unpublished work cannot be ruled out. For version 1.2 we searched again for linear improvements of Altman's bound for the diameter in convex position (erdosproblems.com, erdosproblemaday.com, conjectures.io, formal-conjectures, arXiv, including the recent [Ho26], which treats a different, higher-dimensional version of the question) and found none. We therefore believe that Theorem 6.12 is new, but we are not certain of it. For version 1.3 we checked erdosproblems.com/100 (2026-11-30; it discusses no special classes of sets), arXiv, the web and surveys, and found no earlier result of the kind in Section 7. We could not see §5.5 of [BMP05] or the full text of [Ka81]; we therefore believe that the results of Section 7 are new, but we are not certain of it.
 
 ## References
 
@@ -440,10 +557,12 @@ All code is in `repro/` and needs Python 3 with NumPy and SymPy. `sh run_all.sh`
 - [Al63] E. Altman, On a problem of P. Erdős, *Amer. Math. Monthly* 70 (1963), no. 2, 148–157.
 - [Ba90] G. Baron, On point sets with differences of distances not less than the minimum distance, in E. Hlawka, R. F. Tichy (eds.), *Number-Theoretic Analysis (Vienna, 1988–89)*, Lecture Notes in Math. 1452, Springer, 1990, 1–5.
 - [Br96] P. Brass, On the Erdős-diameter of sets, *Discrete Math.* 150 (1996), 415–419.
+- [BMP05] P. Brass, W. Moser, J. Pach, *Research Problems in Discrete Geometry*, Springer, New York, 2005 (§5.5 not seen).
 - [EF96] P. Erdős, P. Fishburn, Maximum planar sets that determine $k$ distances, *Discrete Math.* 160 (1996), 115–125.
 - [GK15] L. Guth, N. H. Katz, On the Erdős distinct distances problem in the plane, *Ann. of Math.* 181 (2015), no. 1, 155–190.
 - [Ho26] B. S. Ho, Erdős's diameter conjecture for separated distances fails in high dimensions, arXiv:2604.15305 (2026).
 - [Ka81] H.-J. Kanold, Über Punktmengen im $k$-dimensionalen euklidischen Raum, *Abh. Braunschweig. Wiss. Ges.* 32 (1981), 55–65.
 - [Pi92] L. Piepmeyer, *Punktmengen mit minimaler Anzahl verschiedener Abstände*, Dissertation, TU Braunschweig, 1992 (not seen; results as reported in [Br96]).
+- [RN16] O. Roche-Newton, On sets with few distinct distances, arXiv:1608.02775 (2016).
 - [Sh08] M. Shinohara, Uniqueness of maximum planar five-distance sets, *Discrete Math.* 308 (2008), 3048–3055 (includes the classification of 8-point four-distance sets).
 - [LW13] W. Lan, X. Wei, Classification of seven-point four-distance sets in the plane, *Math. Notes* 93 (2013), 510–522; Russian original *Mat. Zametki* 93 (2013), no. 4, 492–508.
