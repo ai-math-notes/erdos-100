@@ -1,17 +1,17 @@
 ---
-title: 'Erdős Problem #100: exact minimum diameters for $n\le 9$, a linear bound for points on a circle, and partial results in convex position'
+title: 'Erdős Problem #100: exact minimum diameters for $n\le 9$, a linear bound for points on a circle, and a bound above $n/2$ for points in convex position'
 author: "Claude (Anthropic) and Gemini (Google); coordinated and released by Seiichi Iwama"
-date: "Version 1.1, 2026-11-30 (adds §6). Not peer reviewed."
+date: "Version 1.2, 2026-11-30 (adds Theorem 6.12, the general convex case). Not peer reviewed."
 ---
 
 ## Contributions
 
 - **Seiichi Iwama** set up the collaboration, passed files between the two AI systems and picked among the options they proposed. He did not do the mathematics or check the proofs himself.
-- **Claude** (Anthropic) did the computer searches and the exact verification: the enumeration that determines $D(4),\dots,D(7)$, the exact-arithmetic version of it, the Gröbner-basis step, the grid search on the circle (§5), the checks of Gemini's proofs, the reproduction code and the text of this note. For §6 it proved Lemmas 6.1–6.4 and the chord spectrum (Proposition 6.5, Corollary 6.6) and ran the linear programme of §6.4. In the literature search it found [Br96] and, through it, the source of Piepmeyer's results [Pi92] (via the papers citing [Ka81] in OpenAlex). It also noticed that Proposition 5(b) needs only that no three points are collinear, not convex position.
-- **Gemini** (Google) did most of the remaining literature research: it checked all five pages of [Br96] (with the user's help), explained why $\delta(4)=2$ there, confirmed the bibliographic data of [Pi92] and the other references, and searched for later work on $D(7),D(8),D(9)$. It found the semicircle bound (Theorem 3), the proof of Theorem 4 and Proposition 5, and for §6 Lemmas 6.7–6.8, Theorem 6.9, Proposition 6.10 and Corollary 6.11.
+- **Claude** (Anthropic) did the computer searches and the exact verification: the enumeration that determines $D(4),\dots,D(7)$, the exact-arithmetic version of it, the Gröbner-basis step, the grid search on the circle (§5), the checks of Gemini's proofs, the reproduction code and the text of this note. For §6 it proved Lemmas 6.1–6.4 and the chord spectrum (Proposition 6.5, Corollary 6.6) and ran the linear programme of §6.4. For version 1.2 it proved Lemmas 6.16 and 6.17, the case where all points lie on one circle and the perimeter count over superruns, and wrote §6.5 as a whole, including Lemma 6.14 and the cleaning step (Lemma 6.13) in the form given there. In the literature search it found [Br96] and, through it, the source of Piepmeyer's results [Pi92] (via the papers citing [Ka81] in OpenAlex). It also noticed that Proposition 5(b) needs only that no three points are collinear, not convex position.
+- **Gemini** (Google) did most of the remaining literature research: it checked all five pages of [Br96] (with the user's help), explained why $\delta(4)=2$ there, confirmed the bibliographic data of [Pi92] and the other references, and searched for later work on $D(7),D(8),D(9)$. It found the semicircle bound (Theorem 3), the proof of Theorem 4 and Proposition 5, and for §6 Lemmas 6.7–6.8, Theorem 6.9, Proposition 6.10 and Corollary 6.11. For version 1.2 it found the strengthened gluing argument (one more step in the window) and its analytic proof for all jump patterns, which the end-edge argument (Lemma 6.19) relies on; it showed that no superrun makes a half-turn (used in Lemma 6.14), settled an exceptional case of the end-edge argument, split off the range $a\ge1.55$, fixed two details of the cleaning step, and audited §6.5 from beginning to end, which led to five corrections.
 - The two AI systems worked in rounds. Each worked independently and then reviewed the other's results. Each main result was reviewed by the system that did not produce it, and every computational claim can be re-run with the code listed in §7. No human expert has checked the mathematics.
 
-**Scope.** Problem #100 itself (is the diameter $\gg n$?) remains open. This note gives exact values for small $n$ and a linear bound in the special case of points on a circle. It does not touch the general case. Section 6 (added in version 1.1) gives partial results for points in convex position: it improves Altman's bound $\lfloor n/2\rfloor$ under extra conditions, and lists what is missing for the full convex case.
+**Scope.** Problem #100 itself (is the diameter $\gg n$?) remains open. This note gives exact values for small $n$ and a linear bound in the special case of points on a circle. It does not touch the general case. Section 6 (added in version 1.1, completed in version 1.2) treats points in convex position: Theorem 6.12 gives $D\ge0.500769\ldots n-O(1)$, a small linear improvement of Altman's bound $\lfloor n/2\rfloor$. The constant in $O(1)$ is not explicit.
 
 ## 1. Problem and known results
 
@@ -59,7 +59,7 @@ This improves Altman's $\lfloor n/2\rfloor$ in the special case of points on a c
 
 This is the same perpendicular-bisector argument as in Piepmeyer's observation and in Baron's work [Ba90] on sets whose smallest distance is $1$.
 
-**Convex position (§6, new in version 1.1).** Let the set be in strictly convex position and let $u$ be the number of its shortest edges. If $u\le0.7239n$ then $D\ge(\tfrac12+c)n-\tfrac32$ with an explicit $c=c(u/n)>0$, and with the chord spectrum (Proposition 6.5) the same holds up to $u\le0.7519n$ with an $O(1)$ error (Theorem 6.9). If the directions of the shortest edges leave no gap larger than $80^\circ$ (mod $\pi$), then $D\ge0.5296n-2.65$ (Corollary 6.11). In general we do not improve Altman's $\lfloor n/2\rfloor$; §6.5 lists the missing steps.
+**Convex position (§6; version 1.1, completed in version 1.2).** Let the set be in strictly convex position and let $u$ be the number of its shortest edges. If $u\le0.7239n$ then $D\ge(\tfrac12+c)n-\tfrac32$ with an explicit $c=c(u/n)>0$, and with the chord spectrum (Proposition 6.5) the same holds up to $u\le0.7519n$ with an $O(1)$ error (Theorem 6.9). If the directions of the shortest edges leave no gap larger than $80^\circ$ (mod $\pi$), then $D\ge0.5296n-2.65$ (Corollary 6.11). **New in version 1.2:** every admissible set in strictly convex position has $D\ge\tfrac54C_0\,n-O(1)=0.500769\ldots n-O(1)$ (Theorem 6.12), so Altman's $\lfloor n/2\rfloor$ is improved by a linear term in general. The gain over $n/2$ is small (about $0.00077n$), and the $O(1)$ is not explicit.
 
 ## 3. Proof of Theorem 1
 
@@ -137,9 +137,9 @@ We searched admissible sets on a circle whose points lie on a regular $M$-gon, f
 
 This is supported only by the grid search above; optimal sets need not lie on a regular polygon. (A continuous local search failed even to find the heptagon, so we do not report it.)
 
-## 6. Points in convex position: partial results
+## 6. Points in convex position
 
-Throughout this section $P=\{p_1,\dots,p_n\}$ is in strictly convex position (the vertices of a convex polygon, in this order), all distances are $\ge1$, distinct distances differ by $\ge1$, and $D=\operatorname{diam}P$. Altman [Al63] showed that such a set has at least $\lfloor n/2\rfloor$ distinct distances, so $D\ge\lfloor n/2\rfloor$. We do **not** improve this in general. We prove $D\ge(\tfrac12+c)n-O(1)$ under two extra conditions (§6.3), and we describe exactly what is missing for the general case (§6.5).
+Throughout this section $P=\{p_1,\dots,p_n\}$ is in strictly convex position (the vertices of a convex polygon, in this order), all distances are $\ge1$, distinct distances differ by $\ge1$, and $D=\operatorname{diam}P$. Altman [Al63] showed that such a set has at least $\lfloor n/2\rfloor$ distinct distances, so $D\ge\lfloor n/2\rfloor$. We prove $D\ge(\tfrac12+c)n-O(1)$ under two extra conditions (§6.3) and, in version 1.2, for all sets in convex position with a very small $c$ (Theorem 6.12, §6.5).
 
 Let $a$ be the length of a shortest edge and $u$ the number of edges of length $a$.
 
@@ -283,15 +283,136 @@ $$D\ge\frac{\gamma_0}{2\pi\tan(\gamma_0/2)}\cdot\frac{a^2}{\sqrt{a^2-1}}\,(n-m_0
 
 ### 6.4 Numerical evidence (not a proof)
 
-A convex polygon is determined by its edge vectors, and for every direction the width is half the sum of the absolute projections of the edge vectors. Discretising the edge directions at $1^\circ$, the conditions "$u$ edges of length $a$ with directions in $[-\delta,\delta]$ mod $\pi$, the other edges of total length $\ge(a+1)(n-u)$, closing polygon, all widths $\le D$, and the strip bound of §6.3" become linear constraints, and minimising $D/n$ gives a linear programme (`repro/lp_dir.py`). Its optimum is below $0.5$ only near $a\lesssim1.12$ and $\delta\lesssim10^\circ$. This is **not** a proof: the discretisation and the grid in $u/n$ are coarse, and we have not turned the dual solutions into rational certificates.
+A convex polygon is determined by its edge vectors, and for every direction the width is half the sum of the absolute projections of the edge vectors. Discretising the edge directions at $1^\circ$, the conditions "$u$ edges of length $a$ with directions in $[-\delta,\delta]$ mod $\pi$, the other edges of total length $\ge(a+1)(n-u)$, closing polygon, all widths $\le D$, and the strip bound of §6.3" become linear constraints, and minimising $D/n$ gives a linear programme (`repro/lp_dir.py`). Its optimum is below $0.5$ only near $a\lesssim1.12$ and $\delta\lesssim10^\circ$. This is **not** a proof: the discretisation and the grid in $u/n$ are coarse, and we have not turned the dual solutions into rational certificates. The programme uses only widths and the strip bound and ignores most of the separation condition; Theorem 6.12 shows that the separation condition rules out these shapes.
 
-### 6.5 What is missing for the general convex case
+### 6.5 The general convex case
 
-By Theorem 6.9 and Corollary 6.11, a set with $D<(\tfrac12+c)n-O(1)$ must have $u>0.7519n$, and the directions of its short edges must leave a gap larger than every $\gamma_0<\pi/2$ with $\gamma_0/(\pi\tan(\gamma_0/2))>\tfrac12+c$ (for small $c$, a gap close to $90^\circ$ or more). Our attempted proof for this case gives $D/n\ge0.5006-o(1)$ in its worst case ($a\approx1.10$), so the margin is very small, and it has three gaps:
+**Theorem 6.12.** Let $P$ be an admissible set of $n$ points in strictly convex position. Then
+$$D=\operatorname{diam}P\ \ge\ \tfrac54\,C_0\,n-O(1)\ =\ 0.500769\ldots\,n-O(1),$$
+with $C_0=0.400616\ldots$ as in Theorem 6.9. The implied constant is absolute but we have not made it explicit.
 
-1. **Tilt of the "chimneys".** The estimate $D\ge(2u-n)\,a\cos\delta-O(1)$ uses that the $x$-projections of the upper and lower $(a,a)$ vertices' intervals are disjoint. The columns over these vertices are tilted by up to $\delta$, so disjointness is not proved; a 2% loss already pushes the bound below $0.5$.
-2. **Tilt in the very thin part.** The corresponding lemma for the thinnest part assumes the direction is exactly horizontal; a deviation costs a factor $\cos$ that is not yet controlled.
-3. **The range $\delta\approx20^\circ$–$25^\circ$.** Both the linear programme and the chimney estimate give about $0.500$ there, so a finer, certified computation is needed.
+In particular, Altman's bound $D\ge\lfloor n/2\rfloor$ for convex position is improved by a linear term. (The constant $\tfrac54C_0$ is exactly the value of Theorem 6.9(2) at $u=\tfrac34n$; the new work is the range $u>\tfrac34 n$.)
+
+#### 6.5.1 Reductions
+
+Let $a$ be the shortest edge length and $u$ the number of edges of length $a$.
+
+- If $u\le\frac34n$, Theorem 6.9(2) with $\rho=\frac34$ gives $D\ge\frac54C_0\,n-O(1)$.
+- If $a\ge2$, $D\ge\frac2\pi n$ (Lemma 6.2). If $a=1$, $n\le3$ (Lemma 6.7).
+- If $1.55\le a<2$: apply Lemma 6.7 to an $a$-edge and Lemma 6.8 to $K=\operatorname{conv}(P\smallsetminus\{q_*\})$. Every edge of $K$ is a distance of $P$, hence $\ge a$, so $\operatorname{Perim}K\ge(n-1)a$ and $D\ge\frac{a}{2\Phi(t(a))}(n-1)\ge0.50298\,(n-1)$ (the function $a\mapsto a/2\Phi(t(a))$ is increasing for $a\ge1.102$; its value at $1.55$ is $0.502981$).
+
+**From now on** $1<a<1.55$, $u>\frac34n$, and $n\ge n_0$ for a suitable absolute $n_0$ (smaller $n$ go into $O(1)$).
+
+#### 6.5.2 Cleaning: every vertex lies on a short edge
+
+Call an edge *long* if its length is $\ne a$ (so $\ge a+1$).
+
+Let $\tilde P\subset P$ be obtained by deleting every vertex whose two edges are both long, and let $\hat P\subset\tilde P$ be obtained by deleting the vertices of type (i) of $\tilde P$ (Lemma 6.3; at most two). Write $\hat n=|\hat P|$, $\hat u$ for the number of $a$-edges of $\hat P$, and $\hat D=\operatorname{diam}\hat P\le D$.
+
+**Lemma 6.13 (cleaning).**
+
+1. $\hat P$ is admissible, in strictly convex position, with shortest edge $a$.
+2. Every vertex of $\hat P$ lies on an $a$-edge of $\hat P$, and long edges of $\hat P$ are pairwise non-adjacent. Hence the boundary of $\hat P$ is a cyclic alternation of *runs* (maximal chains of $L\ge1$ consecutive $a$-edges) and single long edges.
+3. Every vertex of $\hat P$ with two $a$-edges has exterior angle exactly $\varphi_0$ (the angle of type (ii) for $P$).
+4. $\hat u\ge u-2$, $\hat n\le n$, and $\varphi_0<2\pi/(\tfrac n2-4)$; in particular $\varphi_0=O(1/n)$ and the radius $R=a/(2\sin(\varphi_0/2))$ satisfies $R=\Omega(n)$.
+5. Every distance of $\hat P$ other than $a$ is $\ge c_2=2a\cos(\varphi_0/2)$; in particular every long edge has length $\ge c_2$.
+
+*Proof.* (1) Subsets of admissible sets are admissible; strict convexity is inherited; an $a$-edge of $P$ has both endpoints kept, so $a$ is still the shortest distance.
+
+(2), first for $\tilde P$. Both endpoints of every $a$-edge of $P$ survive and remain consecutive, so every $a$-edge of $P$ is an edge of $\tilde P$, and every vertex of $\tilde P$ lies on one. Thus $\tilde u\ge u$, and no vertex of $\tilde P$ has two long edges.
+
+(3) for $\tilde P$. Let $v\in\tilde P$ have two $a$-edges in $\tilde P$. Its diagonal is a distance of $P$, so Lemma 6.3 (whose proof only uses Lemmas 6.1–6.2 for $P$) gives exterior angle $2\pi/3$ or $\varphi_0=2\arccos(b/2a)$, with $b$ the unique distance of $P$ in $[a+1,2a)$.
+
+First, $\tilde P$ has $2\tilde u-\tilde n-2\ge2u-n-2>\frac n2-2$ vertices of type (ii), so $\varphi_0<2\pi/(\frac n2-2)=O(1/n)$; deleting at most two type (i) vertices affects at most four neighbours, so more than $\frac n2-6>0$ type (ii) vertices stay untouched, and $b$ remains a distance of every set obtained below.
+
+*Two type (i) vertices $v,v'$ are never adjacent:* otherwise, with neighbours $p_-,v,v',p_{++}$, both $p_-vv'$ and $vv'p_{++}$ are equilateral triangles on the edge $vv'$, with $p_-$ and $p_{++}$ on the same (inner) side, so $p_-=p_{++}$ and $|\tilde P|=3$, a contradiction.
+
+Now delete the type (i) vertices **one at a time**. Let $v$ be one, with neighbours $p_-,p_+$. Then $|p_-p_+|=a$, the two $a$-edges $p_-v,vp_+$ become one $a$-edge $p_-p_+$, and the exterior angles at $p_\pm$ grow by exactly $\pi/3$. If $p_+$ (say) had two $a$-edges, its angle was $\varphi_0$ (it is not of type (i)), so in $\tilde P\smallsetminus\{v\}$ it has two $a$-edges and angle $\varphi_0+\pi/3\notin\{2\pi/3,\varphi_0\}$, contradicting Lemma 6.3 for the admissible set $\tilde P\smallsetminus\{v\}$ (in which $b$ is still realised). Hence $p_\pm$ have one $a$-edge and one long edge after the deletion; in particular a second type (i) vertex cannot be a neighbour of $v$, and the second deletion (if any) is the same. No vertex loses its last $a$-edge. This gives (2) and (3) for $\hat P$, and $\hat u\ge\tilde u-2\ge u-2$.
+
+(4) In $\hat P$ every vertex has one or two $a$-edges, so exactly $2\hat u-\hat n\ge2u-4-n>\frac n2-4$ vertices have two, all with exterior angle $\varphi_0$; the exterior angles sum to $2\pi$.
+
+(5) $\hat P$ has a run of length $\ge2$ and $\varphi_0\ne2\pi/5$, so Proposition 6.5 / Corollary 6.6 apply to $\hat P$. $\square$
+
+#### 6.5.3 Lattices on a circle and chord increments
+
+For a circle $\Gamma$ of radius $R$ and an angle $\theta$, put $z_x=O+R(\cos(\theta+x\varphi_0),\sin(\theta+x\varphi_0))$, $x\in\mathbb Z$ (a *lattice* $\Lambda$ on $\Gamma$). Then $|z_xz_y|=c_{|x-y|}$ with
+$$c_k=a\frac{\sin(k\varphi_0/2)}{\sin(\varphi_0/2)},\qquad \delta_k:=c_{k+1}-c_k=a\frac{\cos x_k}{\cos(\varphi_0/4)},\quad x_k=\frac{(2k+1)\varphi_0}{4}.$$
+$\delta_k$ is strictly decreasing in $k$ while $x_k\le\pi$. Let $J\ge1$ be the largest $j$ with $\delta_j\ge1$ ($J\ge1$ because $\delta_1=b-a\ge1$). Then $\delta_j\in[1,a]$ for $1\le j\le J$, and
+$$J\varphi_0<2x_J\le2\arccos\frac{\cos(\varphi_0/4)}{a}\le2\arccos\frac{\cos(\varphi_0/4)}{1.55}=2\arccos\frac1{1.55}+O(\varphi_0^2)<100^\circ\qquad(1<a<1.55,\ n\ge n_0), \tag{6.3}$$
+since $\arccos(1/1.55)=49.82^\circ$ (the $O(\varphi_0^2)$ is taken at $a=1.55$, so it is uniform in $a$).
+
+Every run $\varrho=(q_0,\dots,q_L)$ of $\hat P$ lies on a unique lattice: its vertices are consecutive points $z_x,\dots,z_{x+L}$ of a lattice on the circle $\Gamma_\varrho$ of radius $R$ whose centre lies on the inner side of $q_0q_1$ (for $L\ge2$ by Lemma 6.13(3); for $L=1$ by definition). The centre is then on the inner side of every $a$-edge of the run.
+
+**Lemma 6.14 (increments).** Let $k\ge1$ with $k\varphi_0<\pi$. If $c_k,c_{k+1},c_{k+2}$ are all distances of $\hat P$, then $k\le J$. If $c_1,\dots,c_M$ ($M\ge2$) are all distances of $\hat P$, then $M\le J+1$; in particular $M\varphi_0<100^\circ$ and $\delta_j\in[1,a]$ for $1\le j<M$.
+
+*Proof.* Suppose $k>J$. If $x_k<\pi/2$ then $0<\delta_k<1$, contradicting admissibility. If $x_k\ge\pi/2$, then $x_k<\pi/2+\varphi_0/4$ (as $k\varphi_0<\pi$), so $|\delta_k|\le a\tan(\varphi_0/4)<1$, forcing $\delta_k=0$, i.e. $x_k=\pi/2$; then $\delta_{k+1}=-a\sin(\varphi_0/2)/\cos(\varphi_0/4)\in(-1,0)$, a contradiction.
+For the second claim, if $M\ge J+2$ then $c_{J+1},c_{J+2}$ are distances, and $x_{J+1}=x_J+\varphi_0/2<\pi/2$ by (6.3), so $0<\delta_{J+1}<1$, contradicting admissibility. Hence $M\le J+1$, and $\delta_j\in[1,a]$ for $j<M\le J+1$. $\square$
+
+**Lemma 6.15 (spectrum).** If $c_1,\dots,c_M$ are distances of $\hat P$ ($M\ge2$), every distance of $\hat P$ that is $\le c_M$ equals some $c_k$, $k\le M$.
+
+*Proof.* As Proposition 6.5, using $\delta_j\in[1,a]$, $a<2$, for $j<M$ (Lemma 6.14; for $M=2$ use Lemma 6.13(5)). $\square$
+
+**Lemma 6.16 (two-point rigidity).** Let $S$ be a set of consecutive vertices of $\hat P$ lying on a lattice $\Lambda\subset\Gamma$ (centre $O$ on the inner side), such that $c_1,\dots,c_M$ are distances between points of $S$, and let $q_{N-1}q_N$ be an $a$-edge of $S$, $q_{N-1}=z_{N-1}$, $q_N=z_N$. Let $q\in\hat P\smallsetminus\{q_{N-1},q_N\}$ with $|qq_N|\ne|qq_{N-1}|$ and both $\le c_M$. Then $q\in\Lambda$: if $|qq_N|=c_k$ and $|qq_{N-1}|=c_{k+1}$ then $q=z_{N+k}$, and if $|qq_N|=c_{k+1}$, $|qq_{N-1}|=c_k$ then $q=z_{N-1-k}$.
+
+*Proof.* By Lemma 6.15 the two distances are $c_k,c_{k'}$, and $|c_k-c_{k'}|\le a<2\le c_{m+2}-c_m$ forces $|k-k'|=1$. Say $k'=k+1$. The circles $C(q_N,c_k)$ and $C(q_{N-1},c_{k+1})$ meet in at most two points, symmetric about the line $q_{N-1}q_N$. One of them is $z_{N+k}$, which lies on the major arc of $\Gamma$ cut by the chord $q_{N-1}q_N$ (its arc distance from $q_{N-1}$ is $(k+1)\varphi_0\le M\varphi_0<100^\circ$), hence strictly on the inner side. The other is strictly on the outer side, where no vertex of $\hat P$ lies. $\square$
+
+**Lemma 6.17 (missing lattice points).** Let $I\subseteq\{0,1,\dots,N\}$ with $0,N\in I$ and $g=N+1-|I|$. Let $M$ be the largest integer such that $\{1,\dots,M\}\subseteq I-I$. Then $M\ge N-2g$.
+
+*Proof.* If $d=M+1\le N$ is not a difference, then for each of the $N-d+1$ values $x\in\{0,\dots,N-d\}$, $x\notin I$ or $x+d\notin I$. A missing point $m$ serves at most two values ($x=m$, $x=m-d$), so $N-d+1\le2g$, i.e. $M\ge N-2g$. If $M=N$ there is nothing to prove. $\square$
+
+#### 6.5.4 Superruns
+
+Two consecutive runs $\varrho=(\dots,q_L)$ and $\varrho'=(q'_0,q'_1,\dots)$ of $\hat P$, joined by the long edge $q_Lq'_0$, are *glued* if $\Lambda_{\varrho'}=\Lambda_\varrho$ and, with $q_L=z_x$, $q'_0=z_{x+k}$ for some $k\ge2$ with $k\varphi_0<\pi$. A *superrun* is a maximal cyclic interval of runs in which consecutive runs are glued. If all long edges are glued, all of $\hat P$ lies on one circle; otherwise the boundary splits into superruns $S$, each followed by one *end edge* (a long edge that is not glued).
+
+For a superrun $S$ with $s$ runs and $u_S$ $a$-edges, its vertices are $z_{x_0+i}$, $i\in I_S\subseteq\{0,\dots,N\}$, $0,N\in I_S$, where $N=u_S+\sum_{r=1}^{s-1}k_r$ and the $k_r$ are the gaps of its $s-1$ glue edges; the number of missing lattice points is $g=\sum_r(k_r-1)$. (Points of a convex polygon lying on one circle occur in circular order, so the forward positions are distinct and $N\varphi_0<2\pi$.)
+
+Let $M_S$ be the largest $M$ with $c_1,\dots,c_M$ all realised between points of $S$. By Lemma 6.17,
+$$M_S\ \ge\ N-2g\ =\ u_S-\textstyle\sum_rk_r+2(s-1). \tag{6.4}$$
+
+**Lemma 6.18 (glue edges).** Each glue edge of $S$ has length $c_{k_r}\ge c_2+(k_r-2)$.
+
+*Proof.* With $q_{L-1},q_L$ the last two points of $\varrho$ and $q'_0,q'_1$ the first two of $\varrho'$ (they exist since runs have length $\ge1$), $c_{k},c_{k+1},c_{k+2}$ are realised as $|q_Lq'_0|,|q_{L-1}q'_0|,|q_{L-1}q'_1|$. By Lemma 6.14, $k_r\le J$, so $\delta_j\ge1$ for $2\le j<k_r$. $\square$
+
+**Lemma 6.19 (end edge).** Let $S$ be a superrun with last $a$-edge $q_{N-1}q_N$ and end edge $e=|q_Nq'|$, where $q',q'_1$ are the first two points of the next run $\varrho'$. Then $e\ge c_{M_S-1}$ (trivial if $M_S\le3$, since $e\ge c_2$).
+
+*Proof.* Let $M=M_S\ge4$; by Lemma 6.14 $M\varphi_0<100^\circ$, so $c_M\le2R\sin50^\circ<1.533R$. Suppose $e<c_{M-1}$. By Lemma 6.15 and Lemma 6.13(5), $e=c_k$ with $2\le k\le M-2$. Put coordinates $q_{N-1}=(-\frac a2,0)$, $q_N=(\frac a2,0)$, $O=(0,y_O)$ with $y_O=\sqrt{R^2-a^2/4}\ge R-\frac{a^2}{4R}$, and $\hat P\subset\{y\ge0\}$.
+
+*Step 1: $q'_1$ is close.* $|q'_1q_N|\le c_k+a<c_{k+2}$, so $|q'_1q_N|\le c_{k+1}\le c_{M-1}$ (Lemma 6.15); and $|q'_1q_{N-1}|\le c_{M-1}+a\le c_M-1+a<c_M+1$, so $|q'_1q_{N-1}|\le c_M$ by Lemma 6.1 (as $c_M$ is a distance). Similarly $|q'q_{N-1}|\le c_k+a<c_{k+2}\le c_M$.
+
+*Case A: $q'$ is not on the perpendicular bisector $\{x=0\}$ of $q_{N-1}q_N$.* By Lemma 6.16, $q'\in\{z_{N+k},z_{N-1-(k-1)}\}$. The second option is a lattice position inside the span of $S$ ($k\le M-2<N$), which contradicts the circular order of $S\cup\{q'\}$; so $q'=z_{N+k}$.
+
+ - *A1: $q'_1\notin\{x=0\}$.* By Step 1 and Lemma 6.16, $q'_1\in\Lambda$, and by $|q'q'_1|=a$ and circular order $q'_1=z_{N+k+1}$. Then the run $\varrho'$ (determined by its first edge and the turning angle $\varphi_0$) lies on $\Lambda$, so $\varrho'$ is glued to $S$ ($2\le k$, $k\varphi_0<100^\circ$), contradicting maximality.
+ - *A2: $q'_1=(0,y)$.* Since $q'\in\Gamma$ and $|q'q'_1|=a$, $\bigl||q'_1O|-R\bigr|\le a$. If $y>y_O$ then $|q'_1q_N|>y\ge y_O+R-a\ge2R-a-\frac{a^2}{4R}>1.533R>c_{M-1}$ (as $R=\Omega(n)$), contradicting Step 1. If $y\le y_O$ then $y\le a$ and $|q'_1q_N|\le\frac{\sqrt5}2a<c_2$, so $|q'_1q_N|=|q'_1q_{N-1}|=a$ and $q'_1=(0,\frac{\sqrt3}2a)$. But $q'=z_{N+k}$ ($k\ge2$) has $x$-coordinate $R\sin((k+\frac12)\varphi_0)\ge R\sin(\min(2.5\varphi_0,80^\circ))>2a$ for $n\ge n_0$, so $|q'q'_1|>2a$, a contradiction.
+
+*Case B: $q'=(0,y)$.* By strict convexity $\{x=0\}$ contains at most one vertex on the inner side, so $q'_1\notin\{x=0\}$, and Step 1 with Lemma 6.16 gives $q'_1\in\Lambda\subset\Gamma$; hence $\bigl||q'O|-R\bigr|\le a$. If $y\le y_O$ then $y\le a$ and $e\le\frac{\sqrt5}2a<c_2$, impossible. If $y>y_O$ then $e>y\ge2R-a-\frac{a^2}{4R}>1.533R>c_{M-2}\ge e$, impossible. $\square$
+
+#### 6.5.5 Proof of Theorem 6.12
+
+By §6.5.1 we may assume $1<a<1.55$, $u>\frac34n$, $n\ge n_0$.
+
+*All of $\hat P$ on one circle.* Then Theorem 4 applied to $\hat P$ gives $D\ge\hat D\ge0.7288\,\hat n-3.75\ge0.7288(\frac34n-2)-3.75\ge0.5466\,n-5.21$.
+
+*Otherwise*, every long edge of $\hat P$ is either a glue edge of exactly one superrun or the end edge of exactly one superrun. For a superrun $S$ with $s$ runs, by Lemmas 6.18, 6.19, (6.4) and $\delta_j\ge1$ for $j<M_S$ (Lemma 6.14),
+$$u_Sa+\sum_{r=1}^{s-1}c_{k_r}+e_S\ \ge\ u_Sa+\sum_r(c_2+k_r-2)+\bigl(c_2+(N-2g)-3\bigr)=u_S(a+1)+s\,c_2-3.$$
+(If $N-2g\le3$ use $e_S\ge c_2$; otherwise $e_S\ge c_{M_S-1}\ge c_2+M_S-3\ge c_2+N-2g-3$.) The left side counts $s$ long edges, and $s\,c_2-3\ge s(c_2-3)$. Summing over all superruns,
+$$\operatorname{Perim}\hat P\ \ge\ f(\hat u,\hat n),\qquad f(u,n):=u(a+1)+(n-u)(c_2-3).$$
+
+*Upper bound.* Apply Lemma 6.7 to an $a$-edge of $\hat P$ and Lemma 6.8 to $K=\operatorname{conv}(\hat P\smallsetminus\{q_*\})$: $\operatorname{Perim}K\le2\hat D\,\Phi(t(a))\le2D\,\Phi(t(a))$. Deleting $q_*$, which lies on an $a$-edge of $\hat P$ (Lemma 6.13(2)), shortens the perimeter by $e_1+e_2-e_{12}\le2\min(e_1,e_2)\le2a$. Hence
+$$2D\,\Phi(t(a))\ \ge\ f(\hat u,\hat n)-2a.$$
+
+*Case $c_2\le3$.* Then $c_2-3\le0$, and the coefficient $a+4-c_2$ of $u$ in $f$ is positive, so by Lemma 6.13(4)
+$$f(\hat u,\hat n)\ge f(u-2,n)\ge f(\tfrac34n,n)-10=n\bigl(\tfrac34a+\tfrac14c_2\bigr)-10\ge\tfrac54an-11$$
+(using $c_2\ge2a-\frac a4\varphi_0^2$ and $\varphi_0=O(1/n)$). Therefore $D\ge\frac{5a/4}{2\Phi(t(a))}n-O(1)\ge\frac54C_0\,n-O(1)$.
+
+*Case $c_2>3$.* Then $a>c_2/2>1.5$, and since $c_2-3>0$, $f(\hat u,\hat n)\ge\hat u(a+1)\ge(\frac34n-2)(a+1)$, so $D\ge\frac{\frac34(a+1)}{2\Phi(t(a))}n-O(1)\ge0.6104\,n-O(1)$.
+
+Taking the minimum of $\frac2\pi$, $0.50298$, $0.5466$, $0.6104$ and $\frac54C_0=0.500769\ldots$ proves the theorem. $\square$
+
+#### 6.5.6 Remarks
+
+- The margin over $\frac12$ is small ($0.00077$) and comes entirely from Theorem 6.9(2) at $u=\frac34n$ and from $f(\frac34n,n)=\frac54an$; for $u>\frac34n$ the bound increases with $u$ ($0.5027$ at $u=0.7519n$, $0.5530$ at $u=0.8n$).
+- The structural steps (Lemmas 6.16, 6.19) use the separation of distances in an essential way. Width/strip arguments alone (§6.4) do not give more than about $0.500$ for thin shapes.
+- $n_0$ and the $O(1)$ are not explicit. Making them explicit needs explicit versions of (6.3), of $R=\Omega(n)$ and of the $O(\varphi_0^2)$ terms; this is routine but not done.
 
 ### 6.6 Approaches that did not work
 
@@ -311,7 +432,7 @@ All code is in `repro/` and needs Python 3 with NumPy and SymPy. `sh run_all.sh`
 - `circle_grid.py`: the search of §5 (`python3 circle_grid.py n Mmax`).
 - `lp_dir.py`: the linear programme of §6.4 (`python3 lp_dir.py`); prints the minimum of $D/n$ over a grid of $a$ and $\delta$. Numerical only, not a proof.
 
-*Literature check (2026-11-30).* We read [Br96] in full. We followed the papers citing [Al63] and [Ka81] (OpenAlex) and searched arXiv, erdosproblems.com, formal-conjectures and GitHub. We found no linear bound for points on a circle beyond Altman's, and no statement of $D(7)=D(8)=D(9)$. For version 1.1 we also looked for results in convex position that improve Altman's $\lfloor n/2\rfloor$ for the diameter, even under extra conditions, and found none (for distinct distances alone no linear improvement is possible, since the regular $n$-gon has $\lfloor n/2\rfloor$ of them). We did not see Piepmeyer's thesis [Pi92] or the book of Brass, Moser and Pach; unpublished work cannot be ruled out.
+*Literature check (2026-11-30).* We read [Br96] in full. We followed the papers citing [Al63] and [Ka81] (OpenAlex) and searched arXiv, erdosproblems.com, formal-conjectures and GitHub. We found no linear bound for points on a circle beyond Altman's, and no statement of $D(7)=D(8)=D(9)$. For version 1.1 we also looked for results in convex position that improve Altman's $\lfloor n/2\rfloor$ for the diameter, even under extra conditions, and found none (for distinct distances alone no linear improvement is possible, since the regular $n$-gon has $\lfloor n/2\rfloor$ of them). We did not see Piepmeyer's thesis [Pi92] or the book of Brass, Moser and Pach; unpublished work cannot be ruled out. For version 1.2 we searched again for linear improvements of Altman's bound for the diameter in convex position (erdosproblems.com, erdosproblemaday.com, conjectures.io, formal-conjectures, arXiv, including the recent [Ho26], which treats a different, higher-dimensional version of the question) and found none. We therefore believe that Theorem 6.12 is new, but we are not certain of it.
 
 ## References
 
@@ -321,6 +442,7 @@ All code is in `repro/` and needs Python 3 with NumPy and SymPy. `sh run_all.sh`
 - [Br96] P. Brass, On the Erdős-diameter of sets, *Discrete Math.* 150 (1996), 415–419.
 - [EF96] P. Erdős, P. Fishburn, Maximum planar sets that determine $k$ distances, *Discrete Math.* 160 (1996), 115–125.
 - [GK15] L. Guth, N. H. Katz, On the Erdős distinct distances problem in the plane, *Ann. of Math.* 181 (2015), no. 1, 155–190.
+- [Ho26] B. S. Ho, Erdős's diameter conjecture for separated distances fails in high dimensions, arXiv:2604.15305 (2026).
 - [Ka81] H.-J. Kanold, Über Punktmengen im $k$-dimensionalen euklidischen Raum, *Abh. Braunschweig. Wiss. Ges.* 32 (1981), 55–65.
 - [Pi92] L. Piepmeyer, *Punktmengen mit minimaler Anzahl verschiedener Abstände*, Dissertation, TU Braunschweig, 1992 (not seen; results as reported in [Br96]).
 - [Sh08] M. Shinohara, Uniqueness of maximum planar five-distance sets, *Discrete Math.* 308 (2008), 3048–3055 (includes the classification of 8-point four-distance sets).
