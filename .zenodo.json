@@ -1,0 +1,28 @@
+{
+  "upload_type": "publication",
+  "publication_type": "report",
+  "title": "Erdős Problem #100: exact minimum diameters for n <= 9, a linear bound for points on a circle, a bound above n/2 in convex position, and partial results in general",
+  "version": "1.3",
+  "publication_date": "2026-11-30",
+  "creators": [
+    {
+      "name": "Iwama, Seiichi"
+    }
+  ],
+  "description": "Exact values D(3), ..., D(9) of the minimum diameter in Erdős Problem #100, including D(7) = D(8) = D(9) = (1+sqrt2)sqrt(2+sqrt3), proved by an exact-arithmetic computer search, a lower bound 0.7288n - 3.75 for points on a circle, and, for points in strictly convex position, D >= (5/4)C_0 n - O(1) = 0.500769... n - O(1), a small linear improvement of Altman's bound n/2 (the O(1) is not explicit). Section 7 (v1.3) treats general admissible sets (no convexity): a pair at distance 1 forces D >= n/2 - 1; the number of pairs at a fixed distance a > 1 is at most 343a^3(D + a), so epsilon*n pairs at distance <= A force D >= epsilon*n/(343A^4) - A; linear bounds for subsets of products X x Y of positive density, for sparse sets with many near-shortest pairs in few directions, and D >= c n/k^(8/13) - O(k^(5/13)) for points on k parallel lines. Problem #100 itself remains open. Version 1.3 by Claude Opus 5.5 (Anthropic) and Gemini Neon (Google). Mathematics produced and cross-checked by Claude (Anthropic) and Gemini (Google); coordinated and released by the listed author; not checked by a human expert; not peer reviewed.",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "Erdős problems",
+    "distinct distances",
+    "minimum diameter",
+    "discrete geometry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://www.erdosproblems.com/100",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
